@@ -100,7 +100,7 @@
   .hero-bg-currant{background:linear-gradient(155deg,var(--f-blackcurrant) 0%,var(--f-blackcurrant-deep) 55%,#280933 100%);}
   .hero::before{
     content:'';position:absolute;inset:-10%;z-index:1;
-    background-image:url('assets/Pride africa.png');
+    background-image:url('assets/Pride africa.webp');
     background-size:460px;background-repeat:repeat;
     opacity:.14;mix-blend-mode:luminosity;
     animation:heroPatternDrift 50s linear infinite;
@@ -562,12 +562,13 @@
   .flav-word{font-family:'Caveat',cursive;font-size:2rem;line-height:1;}
   .re-item .word{font-family:'Caveat',cursive;font-size:clamp(1.9rem,3.8vw,2.9rem);line-height:1;}
 </style>
+<link rel="preload" as="image" href="assets/pacshot-hero.webp" fetchpriority="high">
 </head>
 <body>
 
 <nav id="nav">
   <div class="brand-logo">
-    <img src="assets/gold option 1_ (2).png" alt="AfriPOP">
+    <img src="assets/gold option 1_ (2).webp" alt="AfriPOP">
   </div>
   <div class="nav-links">
     <a href="#flavours">Products</a>
@@ -598,9 +599,9 @@
     </div>
     <div class="h2-visual">
       <div class="h2-card c1"></div><div class="h2-card c2"></div><div class="h2-card c3"></div>
-      <div class="h2-stage"><img src="assets/pacshot-hero.jpg" alt="The AfriPOP range: Cola, Orange, Lemon Lime, Ginger and Blackcurrant"></div>
-      <img class="h2-pride" src="assets/Pride africa.png" alt="" aria-hidden="true">
-      <div class="h2-new"><img src="assets/Lemonade.png" alt="AfriPOP Lemonade"><span class="new-tag static">New</span></div>
+      <div class="h2-stage"><img fetchpriority="high" decoding="async" src="assets/pacshot-hero.webp" alt="The AfriPOP range: Cola, Orange, Lemon Lime, Ginger and Blackcurrant"></div>
+      <img class="h2-pride" src="assets/Pride africa.webp" alt="" aria-hidden="true">
+      <div class="h2-new"><img src="assets/Lemonade.webp" alt="AfriPOP Lemonade"><span class="new-tag static">New</span></div>
     </div>
   </div>
   <div class="wrap h2-chips"><a href="#spotlights" class="h2-chip"><i style="background:#e53935"></i><b>Rebuild</b><span>Cola</span></a><a href="#spotlights" class="h2-chip"><i style="background:#ff8a00"></i><b>Rejoice</b><span>Orange</span></a><a href="#spotlights" class="h2-chip"><i style="background:#6d4c41"></i><b>Reignite</b><span>Ginger</span></a><a href="#spotlights" class="h2-chip"><i style="background:#21b14b"></i><b>Refresh</b><span>Lemon Lime</span></a><a href="#spotlights" class="h2-chip"><i style="background:#7b1fa2"></i><b>Reimagine</b><span>Blackcurrant</span></a><a href="#spotlights" class="h2-chip"><i style="background:#f7c600"></i><b>Recharge</b><span>Lemonade</span></a></div>
@@ -642,11 +643,11 @@
       </div>
       <div class="hero-visual">
         <svg class="swoosh" viewBox="0 0 600 500" aria-hidden="true"><path d="M-20 380 C 120 470, 300 460, 420 330 S 600 120, 640 60" fill="none" stroke="rgba(255,255,255,.34)" stroke-width="46" stroke-linecap="round"/><path d="M-20 430 C 140 520, 330 500, 450 380 S 610 190, 650 140" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="22" stroke-linecap="round"/></svg>
-        <img class="hero-bottle active" data-flavor="Cola" src="assets/cola.png" alt="AfriPOP Cola bottle">
-        <img class="hero-bottle" data-flavor="Orange" src="assets/Orange.png" alt="AfriPOP Orange bottle">
-        <img class="hero-bottle" data-flavor="Ginger" src="assets/Ginger.png" alt="AfriPOP Ginger bottle">
-        <img class="hero-bottle" data-flavor="Lemon Lime" src="assets/Lemonlime.png" alt="AfriPOP Lemon Lime bottle">
-        <img class="hero-bottle" data-flavor="Blackcurrant" src="assets/Blackcurrant.png" alt="AfriPOP Blackcurrant bottle">
+        <img class="hero-bottle active" data-flavor="Cola" src="assets/cola.webp" alt="AfriPOP Cola bottle">
+        <img class="hero-bottle" loading="lazy" data-flavor="Orange" src="assets/Orange.webp" alt="AfriPOP Orange bottle">
+        <img class="hero-bottle" loading="lazy" data-flavor="Ginger" src="assets/Ginger.webp" alt="AfriPOP Ginger bottle">
+        <img class="hero-bottle" loading="lazy" data-flavor="Lemon Lime" src="assets/Lemonlime.webp" alt="AfriPOP Lemon Lime bottle">
+        <img class="hero-bottle" loading="lazy" data-flavor="Blackcurrant" src="assets/Blackcurrant.webp" alt="AfriPOP Blackcurrant bottle">
       </div>
     </div>
   </div>
@@ -700,35 +701,35 @@
     <div class="flav-row">
 
       <div class="flav-card" style="--tint:var(--f-cola);--deep:var(--f-cola-deep)">
-        <img src="assets/cola.png" alt="AfriPOP Cola">
+        <img src="assets/cola.webp" alt="AfriPOP Cola">
         <div class="flav-word">Rebuild</div>
         <div class="flav-desc">Feel alive with our bold, classic, unapologetically African flavour.</div>
         <div class="flav-pill">Cola →</div>
       </div>
 
       <div class="flav-card" style="--tint:var(--f-orange);--deep:var(--f-orange-deep)">
-        <img src="assets/Orange.png" alt="AfriPOP Orange">
+        <img src="assets/Orange.webp" alt="AfriPOP Orange">
         <div class="flav-word">Rejoice</div>
         <div class="flav-desc">Bring the light — taste the warmth of African sunshine.</div>
         <div class="flav-pill">Orange →</div>
       </div>
 
       <div class="flav-card" style="--tint:var(--f-ginger);--deep:var(--f-ginger-deep)">
-        <img src="assets/Ginger.png" alt="AfriPOP Ginger">
+        <img src="assets/Ginger.webp" alt="AfriPOP Ginger">
         <div class="flav-word">Reignite</div>
         <div class="flav-desc">Rooted in heritage. The fire inside of us.</div>
         <div class="flav-pill">Ginger →</div>
       </div>
 
       <div class="flav-card" style="--tint:var(--f-limelime);--deep:var(--f-limelime-deep)">
-        <img src="assets/Lemonlime.png" alt="AfriPOP Lemon Lime">
+        <img src="assets/Lemonlime.webp" alt="AfriPOP Lemon Lime">
         <div class="flav-word">Refresh</div>
         <div class="flav-desc">So cool. So fresh. So bright.</div>
         <div class="flav-pill">Lemon Lime →</div>
       </div>
 
       <div class="flav-card" style="--tint:var(--f-blackcurrant);--deep:var(--f-blackcurrant-deep)">
-        <img src="assets/Blackcurrant.png" alt="AfriPOP Blackcurrant">
+        <img src="assets/Blackcurrant.webp" alt="AfriPOP Blackcurrant">
         <div class="flav-word">Reimagine</div>
         <div class="flav-desc">Creative. Bold. Unexpected. Feel the hype.</div>
         <div class="flav-pill">Blackcurrant →</div>
@@ -736,7 +737,7 @@
 
       <div class="flav-card lem" style="--tint:var(--f-lemonade);--deep:var(--f-lemonade-deep)">
         <span class="new-tag">New</span>
-        <img src="assets/Lemonade.png" alt="AfriPOP Lemonade">
+        <img src="assets/Lemonade.webp" alt="AfriPOP Lemonade">
         <div class="flav-word">Recharge</div>
         <div class="flav-desc">The category disruptor. Social, uplifting and premium — enjoy it on its own or as the mixer that lifts the whole round.</div>
         <div class="flav-pill">Lemonade →</div>
@@ -748,27 +749,27 @@
 
 <!-- FLAVOUR SPOTLIGHTS -->
 <section class="card-section spot" style="--c:var(--f-cola);--cd:var(--f-cola-deep)">
-  <div class="spot-photo"><img src="assets/ad-cola.jpg" alt="AfriPOP Cola" loading="lazy"><img class="spot-bottle" src="assets/cola.png" alt="AfriPOP Cola bottle" loading="lazy"></div>
+  <div class="spot-photo"><img src="assets/ad-cola.jpg" alt="AfriPOP Cola" loading="lazy"><img class="spot-bottle" src="assets/cola.webp" alt="AfriPOP Cola bottle" loading="lazy"></div>
   <div class="spot-copy"><span class="spot-fl">Cola</span><h2>Rebuild.</h2><p>Feel alive with our bold, classic, unapologetically African flavour.</p><a href="#find" class="btn-pill btn-solid-dark">Find Cola cold →</a></div>
 </section>
 <section class="card-section spot flip" style="--c:var(--f-orange);--cd:var(--f-orange-deep)">
-  <div class="spot-photo"><img src="assets/ad-orange.jpg" alt="AfriPOP Orange" loading="lazy"><img class="spot-bottle" src="assets/Orange.png" alt="AfriPOP Orange bottle" loading="lazy"></div>
+  <div class="spot-photo"><img src="assets/ad-orange.jpg" alt="AfriPOP Orange" loading="lazy"><img class="spot-bottle" src="assets/Orange.webp" alt="AfriPOP Orange bottle" loading="lazy"></div>
   <div class="spot-copy"><span class="spot-fl">Orange</span><h2>Rejoice.</h2><p>Bring the light — taste the warmth of African sunshine.</p><a href="#find" class="btn-pill btn-solid-dark">Find Orange cold →</a></div>
 </section>
 <section class="card-section spot" style="--c:var(--f-ginger);--cd:var(--f-ginger-deep)">
-  <div class="spot-photo"><img src="assets/ad-ginger.jpg" alt="AfriPOP Ginger" loading="lazy"><img class="spot-bottle" src="assets/Ginger.png" alt="AfriPOP Ginger bottle" loading="lazy"></div>
+  <div class="spot-photo"><img src="assets/ad-ginger.jpg" alt="AfriPOP Ginger" loading="lazy"><img class="spot-bottle" src="assets/Ginger.webp" alt="AfriPOP Ginger bottle" loading="lazy"></div>
   <div class="spot-copy"><span class="spot-fl">Ginger</span><h2>Reignite.</h2><p>Rooted in heritage. The fire inside of us.</p><a href="#find" class="btn-pill btn-solid-dark">Find Ginger cold →</a></div>
 </section>
 <section class="card-section spot flip" style="--c:var(--f-limelime);--cd:var(--f-limelime-deep)">
-  <div class="spot-photo"><img src="assets/ad-lime.jpg" alt="AfriPOP Lemon Lime" loading="lazy"><img class="spot-bottle" src="assets/Lemonlime.png" alt="AfriPOP Lemon Lime bottle" loading="lazy"></div>
+  <div class="spot-photo"><img src="assets/ad-lime.jpg" alt="AfriPOP Lemon Lime" loading="lazy"><img class="spot-bottle" src="assets/Lemonlime.webp" alt="AfriPOP Lemon Lime bottle" loading="lazy"></div>
   <div class="spot-copy"><span class="spot-fl">Lemon Lime</span><h2>Refresh.</h2><p>So cool. So fresh. So bright.</p><a href="#find" class="btn-pill btn-solid-dark">Find Lemon Lime cold →</a></div>
 </section>
 <section class="card-section spot" style="--c:var(--f-blackcurrant);--cd:var(--f-blackcurrant-deep)">
-  <div class="spot-photo"><img src="assets/ad-currant.jpg" alt="AfriPOP Blackcurrant" loading="lazy"><img class="spot-bottle" src="assets/Blackcurrant.png" alt="AfriPOP Blackcurrant bottle" loading="lazy"></div>
+  <div class="spot-photo"><img src="assets/ad-currant.jpg" alt="AfriPOP Blackcurrant" loading="lazy"><img class="spot-bottle" src="assets/Blackcurrant.webp" alt="AfriPOP Blackcurrant bottle" loading="lazy"></div>
   <div class="spot-copy"><span class="spot-fl">Blackcurrant</span><h2>Reimagine.</h2><p>Creative. Bold. Unexpected. Feel the hype.</p><a href="#find" class="btn-pill btn-solid-dark">Find Blackcurrant cold →</a></div>
 </section>
 <section class="card-section spot dark flip" style="--c:var(--f-lemonade);--cd:var(--f-lemonade-deep)">
-  <div class="spot-photo"><img src="assets/lemonade-studio.jpg" alt="AfriPOP Lemonade" loading="lazy"><img class="spot-bottle" src="assets/Lemonade.png" alt="AfriPOP Lemonade bottle" loading="lazy"></div>
+  <div class="spot-photo"><img src="assets/lemonade-studio.jpg" alt="AfriPOP Lemonade" loading="lazy"><img class="spot-bottle" src="assets/Lemonade.webp" alt="AfriPOP Lemonade bottle" loading="lazy"></div>
   <div class="spot-copy"><span class="spot-fl">Lemonade · New</span><h2>Recharge.</h2><p>The category disruptor. Social, uplifting and premium — enjoy it on its own or as the mixer that lifts the whole round.</p><a href="#find" class="btn-pill btn-solid-dark">Find Lemonade cold →</a></div>
 </section>
 
@@ -781,22 +782,22 @@
       <p>Every AfriPOP flavour carries its own RE. <span id="ageHint">Tap one to hear what it stands for.</span></p>
     </div>
     <div class="re-list" id="reList">
-      <div class="re-item" data-flavor="Cola" data-tag="#e53935" data-img="assets/cola.png" data-desc="Feel alive with our bold, classic, unapologetically African flavour.">
+      <div class="re-item" data-flavor="Cola" data-tag="#e53935" data-img="assets/cola.webp" data-desc="Feel alive with our bold, classic, unapologetically African flavour.">
         <span class="word">Rebuild</span><span class="flavor-tag">Cola</span>
       </div>
-      <div class="re-item" data-flavor="Orange" data-tag="#ff8a00" data-img="assets/Orange.png" data-desc="Bring the light — taste the warmth of African sunshine.">
+      <div class="re-item" data-flavor="Orange" data-tag="#ff8a00" data-img="assets/Orange.webp" data-desc="Bring the light — taste the warmth of African sunshine.">
         <span class="word">Rejoice</span><span class="flavor-tag">Orange</span>
       </div>
-      <div class="re-item" data-flavor="Ginger" data-tag="#6d4c41" data-img="assets/Ginger.png" data-desc="Rooted in heritage. The fire inside of us.">
+      <div class="re-item" data-flavor="Ginger" data-tag="#6d4c41" data-img="assets/Ginger.webp" data-desc="Rooted in heritage. The fire inside of us.">
         <span class="word">Reignite</span><span class="flavor-tag">Ginger</span>
       </div>
-      <div class="re-item" data-flavor="Lemon Lime" data-tag="#21b14b" data-img="assets/Lemonlime.png" data-desc="So cool. So fresh. So bright.">
+      <div class="re-item" data-flavor="Lemon Lime" data-tag="#21b14b" data-img="assets/Lemonlime.webp" data-desc="So cool. So fresh. So bright.">
         <span class="word">Refresh</span><span class="flavor-tag">Lemon Lime</span>
       </div>
-      <div class="re-item" data-flavor="Blackcurrant" data-tag="#7b1fa2" data-img="assets/Blackcurrant.png" data-desc="Creative. Bold. Unexpected. Feel the hype.">
+      <div class="re-item" data-flavor="Blackcurrant" data-tag="#7b1fa2" data-img="assets/Blackcurrant.webp" data-desc="Creative. Bold. Unexpected. Feel the hype.">
         <span class="word">Reimagine</span><span class="flavor-tag">Blackcurrant</span>
       </div>
-      <div class="re-item" data-flavor="Lemonade" data-tag="#f7c600" data-img="assets/Lemonade.png" data-desc="The category disruptor. Social, uplifting and premium — enjoy it on its own or as the mixer that lifts the whole round.">
+      <div class="re-item" data-flavor="Lemonade" data-tag="#f7c600" data-img="assets/Lemonade.webp" data-desc="The category disruptor. Social, uplifting and premium — enjoy it on its own or as the mixer that lifts the whole round.">
         <span class="word">Recharge</span><span class="flavor-tag">Lemonade</span>
       </div>
     </div>
@@ -812,27 +813,27 @@
   <div class="crew-grid">
     <article class="crew-card" style="--c:var(--f-ginger);--cd:var(--f-ginger-deep)">
       <img class="crew-photo" src="assets/crew-deroh.jpg" alt="Deroh, the face of AfriPOP Ginger" loading="lazy">
-      <img class="crew-bottle" src="assets/Ginger.png" alt="" loading="lazy">
+      <img class="crew-bottle" src="assets/Ginger.webp" alt="" loading="lazy">
       <div class="crew-info"><span class="crew-re">Reignite</span><h3>Deroh</h3><span class="crew-fl">Ginger</span></div>
     </article>
     <article class="crew-card" style="--c:var(--f-cola);--cd:var(--f-cola-deep)">
       <img class="crew-photo" src="assets/crew-brayo.jpg" alt="Brayo, the face of AfriPOP Cola" loading="lazy">
-      <img class="crew-bottle" src="assets/cola.png" alt="" loading="lazy">
+      <img class="crew-bottle" src="assets/cola.webp" alt="" loading="lazy">
       <div class="crew-info"><span class="crew-re">Rebuild</span><h3>Brayo</h3><span class="crew-fl">Cola</span></div>
     </article>
     <article class="crew-card" style="--c:var(--f-blackcurrant);--cd:var(--f-blackcurrant-deep)">
       <img class="crew-photo" src="assets/crew-zia.jpg" alt="Zia, the face of AfriPOP Blackcurrant" loading="lazy">
-      <img class="crew-bottle" src="assets/Blackcurrant.png" alt="" loading="lazy">
+      <img class="crew-bottle" src="assets/Blackcurrant.webp" alt="" loading="lazy">
       <div class="crew-info"><span class="crew-re">Reimagine</span><h3>Zia</h3><span class="crew-fl">Blackcurrant</span></div>
     </article>
     <article class="crew-card" style="--c:var(--f-limelime);--cd:var(--f-limelime-deep)">
       <img class="crew-photo" src="assets/crew-shaz.jpg" alt="Shaz, the face of AfriPOP Lemon Lime" loading="lazy">
-      <img class="crew-bottle" src="assets/Lemonlime.png" alt="" loading="lazy">
+      <img class="crew-bottle" src="assets/Lemonlime.webp" alt="" loading="lazy">
       <div class="crew-info"><span class="crew-re">Refresh</span><h3>Shaz</h3><span class="crew-fl">Lemon Lime</span></div>
     </article>
     <article class="crew-card" style="--c:var(--f-orange);--cd:var(--f-orange-deep)">
       <img class="crew-photo" src="assets/crew-tee.jpg" alt="Tee, the face of AfriPOP Orange" loading="lazy">
-      <img class="crew-bottle" src="assets/Orange.png" alt="" loading="lazy">
+      <img class="crew-bottle" src="assets/Orange.webp" alt="" loading="lazy">
       <div class="crew-info"><span class="crew-re">Rejoice</span><h3>Tee</h3><span class="crew-fl">Orange</span></div>
     </article>
   </div>
@@ -870,7 +871,7 @@
   <div class="line">AfriPOP.</div>
   <div class="line">Proudly Kenyan owned.</div>
   <div class="line script">Welcome to the Age of RE.</div>
-  <img class="logo" src="assets/gold option 1_ (2).png" alt="AfriPOP logo">
+  <img class="logo" src="assets/gold option 1_ (2).webp" alt="AfriPOP logo">
   <a href="#find" class="btn-pill btn-solid-dark">Join the movement →</a>
 </section>
 
@@ -878,7 +879,7 @@
   <div class="wrap">
     <div class="foot-top">
       <div class="brand-logo" style="box-shadow:none;padding:0;background:transparent;border:none;backdrop-filter:none;">
-        <img src="assets/gold option 1_ (2).png" alt="AfriPOP" style="height:34px;">
+        <img src="assets/gold option 1_ (2).webp" alt="AfriPOP" style="height:34px;">
       </div>
       <div class="foot-links">
         <a href="#flavours">Products</a>
@@ -902,7 +903,7 @@
     </div>
     <div class="foot-bottom">
       <span>Proudly Kenyan owned.</span>
-      <img class="pride-mark" src="assets/Pride africa.png" alt="AfriPOP Mark">
+      <img class="pride-mark" src="assets/Pride africa.webp" alt="AfriPOP Mark">
       <span>© Afripop East Africa</span>
     </div>
   </div>
