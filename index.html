@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AfriPOP — REFRESH OUR PRIDE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;600;700&family=Caveat:wght@600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --page-bg:#f3ebdd;
+    --cream:#f3ebdd;
+    --white:#ffffff;
+    --ink:#2f2f2f;
+    --premium:#e8d8b8;
+    --tan:#dfc58f;
+
+    --f-cola:#e53935;
+    --f-cola-deep:#b8231f;
+    --f-orange:#ff8a00;
+    --f-orange-deep:#d96e00;
+    --f-ginger:#6d4c41;
+    --f-ginger-deep:#503328;
+    --f-limelime:#21b14b;
+    --f-limelime-deep:#0f7a32;
+    --f-blackcurrant:#7b1fa2;
+    --f-blackcurrant-deep:#571373;
+    --gold:#c9a227;
+    --f-lemonade:#f7c600;--f-lemonade-deep:#c79500;
+
+    --ease:cubic-bezier(.16,.9,.2,1);
+    --bounce:cubic-bezier(.34,1.56,.64,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--page-bg);
+    color:var(--ink);
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--f-cola);color:var(--white);}
+  h1,h2,h3,.display{font-family:'Comfortaa',sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.04;}
+  .script{font-family:'Caveat',cursive;font-weight:700;}
+  .eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;}
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+  .wrap{max-width:1360px;margin:0 auto;padding:0 clamp(16px,3vw,32px);}
+
+  /* rounded floating "card" section, like the inspo's blocky panels */
+  .card-section{
+    border-radius:36px;overflow:hidden;position:relative;
+    margin:18px clamp(16px,3vw,32px);
+  }
+  @media (min-width:1400px){ .card-section{margin-left:auto;margin-right:auto;max-width:1360px;} }
+
+  /* ---------- NAV ---------- */
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px clamp(16px,4vw,40px);
+  }
+  .brand-logo{
+    background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.22);border-radius:100px;padding:8px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 14px rgba(0,0,0,.12);
+  }
+  .brand-logo img{height:32px;width:auto;}
+  .nav-links{display:flex;gap:30px;font-size:.82rem;font-weight:600;}
+  .nav-links a{opacity:.7;transition:opacity .25s;}
+  .nav-links a:hover{opacity:1;color:var(--f-cola);}
+  .nav-cta{
+    font-size:.78rem;font-weight:700;background:var(--f-cola);color:var(--white);
+    padding:12px 22px;border-radius:100px;box-shadow:0 6px 0 0 var(--f-cola-deep);
+    transition:transform .18s var(--bounce);
+  }
+  .nav-cta:hover{transform:translateY(2px);box-shadow:0 4px 0 0 var(--f-cola-deep);}
+  @media (max-width:860px){ .nav-links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    color:var(--white);min-height:82vh;padding:56px clamp(20px,5vw,64px) 40px;
+    display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;
+    background:#8a6519;
+  }
+  .hero-bg-layer{
+    position:absolute;inset:0;z-index:0;opacity:0;
+    transition:opacity 1.2s var(--ease);
+  }
+  .hero-bg-layer.active{opacity:1;}
+  .hero-bg-layer::after{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(130% 95% at 84% 6%, rgba(255,255,255,.28) 0%, rgba(255,255,255,0) 46%);
+  }
+  .hero-bg-gold{background:linear-gradient(155deg,#ab7c1f 0%,#c9a227 45%,#8a6519 100%);}
+  .hero-bg-cola{background:linear-gradient(155deg,var(--f-cola) 0%,var(--f-cola-deep) 55%,#4a0f0d 100%);}
+  .hero-bg-orange{background:linear-gradient(155deg,var(--f-orange) 0%,var(--f-orange-deep) 55%,#5c2c00 100%);}
+  .hero-bg-ginger{background:linear-gradient(155deg,#8a6553 0%,var(--f-ginger-deep) 55%,#241410 100%);}
+  .hero-bg-lime{background:linear-gradient(155deg,var(--f-limelime) 0%,var(--f-limelime-deep) 55%,#063017 100%);}
+  .hero-bg-currant{background:linear-gradient(155deg,var(--f-blackcurrant) 0%,var(--f-blackcurrant-deep) 55%,#280933 100%);}
+  .hero::before{
+    content:'';position:absolute;inset:-10%;z-index:1;
+    background-image:url('assets/Pride africa.png');
+    background-size:460px;background-repeat:repeat;
+    opacity:.14;mix-blend-mode:luminosity;
+    animation:heroPatternDrift 50s linear infinite;
+    pointer-events:none;
+  }
+  @keyframes heroPatternDrift{ from{background-position:0 0;} to{background-position:460px 460px;} }
+  .hero::after{
+    content:'';position:absolute;inset:0;z-index:2;
+    background:linear-gradient(180deg, rgba(20,14,4,.32) 0%, rgba(20,14,4,.02) 32%, rgba(20,14,4,.5) 100%);
+    pointer-events:none;
+  }
+  .hero-glow{position:absolute;border-radius:50%;filter:blur(75px);pointer-events:none;mix-blend-mode:screen;z-index:2;}
+  .glow-cola{width:320px;height:320px;background:var(--f-cola);top:-90px;left:4%;opacity:.28;}
+  .glow-orange{width:280px;height:280px;background:var(--f-orange);top:-70px;right:16%;opacity:.24;}
+  .glow-ginger{width:240px;height:240px;background:var(--f-ginger);bottom:6%;left:40%;opacity:.2;}
+  .glow-lime{width:300px;height:300px;background:var(--f-limelime);bottom:-110px;left:-70px;opacity:.24;}
+  .glow-currant{width:340px;height:340px;background:var(--f-blackcurrant);bottom:-130px;right:-90px;opacity:.28;}
+
+  .hero-topbar{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:3;margin-bottom:24px;}
+  .hero-dots{display:flex;align-items:center;gap:10px;}
+  .hero-dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer;border:none;padding:0;transition:all .3s var(--bounce);}
+  .hero-dot.active{background:#fff;width:30px;border-radius:6px;}
+  .hero-progress{display:flex;align-items:center;gap:12px;font-weight:700;font-size:.78rem;letter-spacing:.1em;color:rgba(255,255,255,.85);}
+  .hero-progress .track{flex:0 0 46px;height:2px;background:rgba(255,255,255,.3);border-radius:2px;position:relative;overflow:hidden;}
+  .hero-progress .track::after{content:'';position:absolute;inset:0;background:#fff;transform-origin:left;animation:heroTrackFill 4.4s linear infinite;}
+  @keyframes heroTrackFill{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+
+  .hero-flavor-tag{
+    display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);
+    padding:8px 16px;border-radius:100px;font-weight:700;font-size:.72rem;letter-spacing:.1em;
+    text-transform:uppercase;margin-bottom:18px;position:relative;z-index:3;
+  }
+  .hero-flavor-tag .dot{width:8px;height:8px;border-radius:50%;background:var(--tag,#fff);transition:background .4s var(--ease);}
+
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;position:relative;z-index:3;}
+  .hero-lead{font-size:1.05rem;font-weight:600;opacity:.92;max-width:380px;margin-bottom:6px;}
+  .hero h2{font-size:clamp(3rem,7.6vw,5.6rem);color:var(--white);text-shadow:0 8px 30px rgba(20,13,2,.35);}
+  .hero-script{font-size:clamp(1.6rem,3.4vw,2.3rem);color:#ffe9c2;margin:8px 0 18px;}
+  .hero-desc{max-width:400px;font-size:1rem;line-height:1.6;opacity:.92;margin-bottom:30px;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:28px;}
+  .btn-pill{
+    font-size:.8rem;font-weight:700;letter-spacing:.02em;padding:16px 28px;border-radius:100px;
+    display:inline-flex;align-items:center;gap:8px;transition:transform .18s var(--bounce), box-shadow .18s;
+  }
+  .btn-solid-dark{background:var(--ink);color:var(--white);box-shadow:0 7px 0 0 #000;}
+  .btn-solid-dark:hover{transform:translateY(3px);box-shadow:0 4px 0 0 #000;}
+  .btn-outline-white{border:2px solid rgba(255,255,255,.7);color:var(--white);}
+  .btn-outline-white:hover{background:rgba(255,255,255,.15);}
+  .hero-visual{position:relative;display:flex;justify-content:center;align-items:center;min-height:420px;}
+  .hero-visual::before{
+    content:'';position:absolute;width:76%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle, rgba(255,241,199,.65) 0%, rgba(255,241,199,0) 68%);
+    filter:blur(4px);
+  }
+  .hero-bottle{
+    position:absolute;top:50%;left:50%;width:auto;height:88%;max-height:420px;
+    filter:drop-shadow(0 40px 40px rgba(0,0,0,.4));
+    animation:floatBottle 6s ease-in-out infinite;
+    transition:opacity .9s var(--ease);
+    opacity:0;z-index:1;pointer-events:none;
+  }
+  .hero-bottle.active{opacity:1;}
+  @keyframes floatBottle{
+    0%,100%{transform:translate(-50%,-50%) rotate(-1deg);}
+    50%{transform:translate(-50%,-50%) translateY(-16px) rotate(1deg);}
+  }
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-1deg);}50%{transform:translateY(-16px) rotate(1deg);}}
+
+  /* ---------- MANIFESTO ---------- */
+  .manifesto{background:var(--white);padding:clamp(40px,7vh,88px) clamp(20px,5vw,64px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:.15em;}
+  .manifesto .line{font-weight:600;font-size:clamp(1.4rem,4vw,2.6rem);opacity:.14;transform:translateY(20px);transition:opacity .8s var(--ease), transform .8s var(--bounce);}
+  .manifesto .line.in-view{opacity:1;transform:translateY(0);}
+  .manifesto .line.mega{
+    font-size:clamp(3.2rem,10vw,7rem);margin:.2em 0;
+    color:var(--f-cola);
+  }
+
+  /* ---------- ABOUT / PILLARS ---------- */
+  .about{background:var(--white);padding:clamp(32px,5vh,64px) clamp(20px,5vw,64px) clamp(48px,8vh,100px);}
+  .about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:50px;align-items:center;margin-bottom:clamp(40px,6vh,72px);}
+  .about h2{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:18px;}
+  .about p{max-width:440px;color:rgba(26,26,26,.68);line-height:1.7;font-size:1rem;}
+  .about p b{color:var(--ink);}
+  .badge-cluster{position:relative;height:340px;}
+  .badge{
+    position:absolute;border-radius:100px;padding:12px 20px;font-weight:700;font-size:.85rem;
+    color:var(--white);box-shadow:0 10px 20px -8px rgba(0,0,0,.25);
+    animation:bob 5s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+  .b1{background:var(--f-cola);top:6%;left:4%;animation-delay:.2s;}
+  .b2{background:var(--f-orange);top:2%;right:8%;animation-delay:.8s;}
+  .b3{background:var(--f-ginger);top:42%;left:38%;animation-delay:1.2s;}
+  .b4{background:var(--f-limelime);bottom:14%;left:2%;animation-delay:.5s;}
+  .b5{background:var(--f-blackcurrant);bottom:6%;right:6%;animation-delay:1.6s;}
+
+  .pillar-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;}
+  .pillar-card{
+    border-radius:26px;padding:26px 20px;color:var(--white);
+    transition:transform .3s var(--bounce);
+  }
+  .pillar-card:hover{transform:translateY(-8px);}
+  .pillar-card .pnum{font-size:.72rem;opacity:.75;font-weight:700;margin-bottom:10px;}
+  .pillar-card h3{font-size:1.2rem;margin-bottom:8px;}
+  .pillar-card p{font-size:.82rem;line-height:1.5;opacity:.92;color:var(--white);max-width:none;}
+  .p-cola{background:linear-gradient(160deg, var(--f-cola), var(--f-cola-deep));}
+  .p-orange{background:linear-gradient(160deg, var(--f-orange), var(--f-orange-deep));}
+  .p-ginger{background:linear-gradient(160deg, var(--f-ginger), var(--f-ginger-deep));}
+  .p-lime{background:linear-gradient(160deg, var(--f-limelime), var(--f-limelime-deep));}
+  .p-currant{background:linear-gradient(160deg, var(--f-blackcurrant), var(--f-blackcurrant-deep));}
+  @media (max-width:960px){ .pillar-grid{grid-template-columns:repeat(2,1fr);} .about-grid{grid-template-columns:1fr;} .badge-cluster{height:220px;} }
+
+  /* ---------- FLAVOURS ---------- */
+  .flavours{background:var(--white);padding:clamp(24px,4vh,48px) clamp(20px,5vw,64px) clamp(64px,12vh,130px);}
+  .flavours-head{text-align:center;margin-bottom:6vh;}
+  .flavours-head h2{font-size:clamp(2rem,5vw,3.6rem);}
+  .flav-row{display:flex;gap:26px;overflow-x:auto;padding:10px 2vw 30px;scroll-snap-type:x proximity;}
+  .flav-row::-webkit-scrollbar{height:5px;}
+  .flav-row::-webkit-scrollbar-thumb{background:var(--gold);border-radius:10px;}
+  .flav-card{
+    scroll-snap-align:start;min-width:250px;flex:0 0 250px;
+    border-radius:30px;padding:34px 20px 26px;text-align:center;position:relative;
+    background:var(--glowbg,#f5f5f5);overflow:visible;
+    transition:transform .35s var(--bounce);
+  }
+  .flav-card:hover{transform:translateY(-10px);}
+  .flav-card::before{
+    content:'';position:absolute;top:14%;left:50%;translate:-50% 0;
+    width:150px;height:150px;border-radius:50%;background:var(--tint,#000);
+    filter:blur(40px);opacity:.4;z-index:0;
+  }
+  .flav-card img{width:110px;margin:0 auto 18px;position:relative;z-index:1;filter:drop-shadow(0 16px 18px rgba(0,0,0,.25));transition:transform .35s var(--bounce);}
+  .flav-card:hover img{transform:scale(1.08) rotate(3deg);}
+  .flav-word{font-family:'Comfortaa',sans-serif;font-weight:700;font-size:1.3rem;color:var(--tint,#000);position:relative;z-index:1;margin-bottom:6px;}
+  .flav-desc{font-size:.82rem;color:rgba(26,26,26,.65);position:relative;z-index:1;margin-bottom:18px;}
+  .flav-pill{
+    display:inline-flex;align-items:center;gap:8px;background:var(--tint,#000);color:var(--white);
+    font-size:.76rem;font-weight:700;padding:10px 18px;border-radius:100px;position:relative;z-index:1;
+  }
+
+  /* ---------- AGE OF RE ---------- */
+  @property --stage-tag{ syntax:'<color>'; inherits:true; initial-value:#c9a227; }
+  .age{background:linear-gradient(150deg, var(--ink), #2c2c2c);color:var(--cream);}
+  .age-pin{
+    position:relative;overflow-x:hidden;overflow-y:auto;
+    padding:clamp(64px,12vh,130px) clamp(20px,5vw,64px);
+    display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start;
+    --stage-tag:#c9a227;transition:--stage-tag .55s var(--ease);
+  }
+  .age-pin::before{
+    content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(120% 90% at 82% 8%, var(--stage-tag) 0%, transparent 62%);
+    opacity:.32;mix-blend-mode:screen;
+  }
+  .age-head,.age-pin .re-list{position:relative;z-index:1;}
+  .age-head h2{font-size:clamp(2.2rem,5.6vw,4.2rem);color:var(--white);}
+  .age-head .eyebrow{color:var(--gold);margin-bottom:20px;}
+  .age-head p{margin-top:22px;max-width:380px;color:rgba(255,246,229,.55);line-height:1.7;font-size:.95rem;}
+  #ageHint{opacity:.85;}
+  .re-list{display:flex;flex-direction:column;border-top:2px solid rgba(255,246,229,.14);}
+  .re-item{display:flex;align-items:baseline;justify-content:space-between;padding:22px 6px;border-bottom:2px solid rgba(255,246,229,.14);cursor:pointer;transition:padding-left .3s var(--bounce);}
+  .re-item:hover{padding-left:16px;}
+  .re-item .word{font-family:'Comfortaa',sans-serif;font-weight:700;font-size:clamp(1.3rem,2.8vw,2rem);transition:color .3s;}
+  .re-item .flavor-tag{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,246,229,.4);}
+  .re-item.active .word{color:var(--tag,var(--gold));}
+  .re-panel{margin-top:16px;padding:24px;background:rgba(255,246,229,.06);border-radius:20px;display:flex;align-items:center;gap:22px;max-height:0;opacity:0;overflow:hidden;transition:max-height .32s var(--ease), opacity .26s var(--ease), padding .32s var(--ease);}
+  .re-panel.open{max-height:220px;opacity:1;}
+  .re-panel img{width:66px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.4));}
+  .re-panel .txt p{color:rgba(255,246,229,.65);font-size:.88rem;line-height:1.6;max-width:380px;}
+  .re-panel .txt .flavor-h{font-family:'Comfortaa',sans-serif;font-weight:700;margin-bottom:8px;color:var(--tag,var(--gold));}
+
+  /* Pinned scroll-story mode: hard-cap to one viewport so nothing gets clipped while pinned */
+  .age-scroll-mode{
+    height:100vh;align-items:center;
+    padding:clamp(24px,4vh,56px) clamp(20px,5vw,64px);
+  }
+  .age-scroll-mode .age-head h2{font-size:clamp(1.9rem,3.4vw,2.8rem);}
+  .age-scroll-mode .age-head .eyebrow{margin-bottom:12px;}
+  .age-scroll-mode .age-head p{margin-top:10px;font-size:.82rem;max-width:320px;line-height:1.5;}
+  .age-scroll-mode .re-item{padding:13px 6px;}
+  .age-scroll-mode .re-panel{margin-top:8px;padding:16px;gap:16px;}
+  .age-scroll-mode .re-panel.open{max-height:150px;}
+  .age-scroll-mode .re-panel img{width:48px;}
+  .age-scroll-mode .re-panel .txt p{font-size:.82rem;line-height:1.5;}
+
+  /* ---------- FIND / CTA ---------- */
+  .find{
+    background:linear-gradient(135deg, var(--cream) 0%, var(--premium) 40%, var(--tan) 72%, var(--gold) 100%);
+    color:var(--ink);padding:clamp(56px,12vh,120px) clamp(20px,5vw,64px);display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;position:relative;
+  }
+  .find h2{font-size:clamp(2rem,5vw,3.4rem);color:var(--ink);}
+  .find p{margin-top:20px;max-width:400px;color:rgba(47,47,47,.72);line-height:1.65;}
+  .find-ctas{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap;}
+  .btn-outline-dark{border:2px solid rgba(47,47,47,.4);color:var(--ink);}
+  .btn-outline-dark:hover{background:rgba(47,47,47,.08);}
+  .qr-wrap{display:flex;justify-content:center;align-items:center;}
+  .qr-card{background:var(--white);border-radius:24px;padding:22px;max-width:250px;box-shadow:0 30px 50px -24px rgba(90,66,10,.45);border:1px solid rgba(201,162,39,.35);transform:rotate(-2deg);}
+  .qr-card img{width:100%;border-radius:8px;}
+
+  /* ---------- FINAL STATEMENT ---------- */
+  .final{background:var(--white);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(72px,14vh,160px) clamp(20px,5vw,64px);gap:.6em;}
+  .final .line{font-family:'Comfortaa',sans-serif;font-weight:600;font-size:clamp(1.4rem,4vw,2.8rem);opacity:.12;transform:translateY(20px);transition:opacity .8s var(--ease), transform .8s var(--bounce);}
+  .final .line.in-view{opacity:1;transform:translateY(0);}
+  .final .line.script{font-family:'Caveat',cursive;font-weight:700;font-size:clamp(2.2rem,6.4vw,4.4rem);color:var(--gold);margin-top:.15em;}
+  .final .logo{width:150px;margin:3vh auto 2.5vh;}
+  .gsap-ready .manifesto .line:not(.mega), .gsap-ready .final .line{transition:none;}
+
+  /* ---------- SCROLL REVEALS (progressive enhancement, gated on GSAP being present) ---------- */
+  .gsap-ready .pillar-card,.gsap-ready .flav-card,.gsap-ready .about-intro,.gsap-ready .foot-top,.gsap-ready .foot-bottom{opacity:0;transform:translateY(18px);}
+  .gsap-ready .find-copy{opacity:0;transform:translateX(-20px);}
+  .gsap-ready .qr-wrap{opacity:0;transform:translateX(20px);}
+  .gsap-ready .badge-cluster{opacity:0;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--white);padding:clamp(40px,6vh,72px) clamp(20px,5vw,64px) clamp(28px,4vh,48px);}
+  .foot-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px 30px;align-items:center;padding-bottom:clamp(24px,4vh,40px);border-bottom:1px solid rgba(26,26,26,.1);}
+  .foot-links{display:flex;gap:16px 34px;font-size:.85rem;font-weight:600;flex-wrap:wrap;justify-content:center;}
+  .foot-links a{opacity:.7;}
+  .foot-links a:hover{opacity:1;color:var(--f-cola);}
+  .foot-social{display:flex;gap:10px;}
+  .foot-social a{width:38px;height:38px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:var(--ink);transition:background .25s,color .25s;}
+  .foot-social a:hover{background:var(--f-cola);color:var(--white);}
+  .foot-bottom{display:flex;justify-content:space-between;padding-top:clamp(20px,3vh,32px);font-size:.72rem;font-weight:600;opacity:.5;flex-wrap:wrap;gap:12px;align-items:center;}
+  .pride-mark{width:36px;opacity:.9;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:860px){
+    .hero-grid,.find{grid-template-columns:1fr;gap:36px;}
+    .age-pin{grid-template-columns:1fr;gap:44px;}
+    .hero-visual{order:-1;min-height:300px;}
+    .hero-bottle{height:76%;max-height:280px;}
+    .find{text-align:center;}
+    .find p{margin-left:auto;margin-right:auto;}
+    .find-ctas{justify-content:center;}
+  }
+
+  @media (max-width:680px){
+    nav{padding:16px clamp(14px,4vw,24px);}
+    .brand-logo{padding:7px;}
+    .brand-logo img{height:28px;}
+    .nav-cta{padding:11px 18px;font-size:.74rem;}
+
+    .hero{min-height:auto;padding:64px clamp(16px,5vw,28px) 36px;}
+    .hero-topbar{margin-bottom:18px;}
+    .hero-lead{max-width:100%;font-size:1rem;}
+    .hero h2{font-size:clamp(2.3rem,9.5vw,3.2rem);}
+    .hero-script{font-size:clamp(1.35rem,5.5vw,1.8rem);margin:6px 0 14px;}
+    .hero-desc{max-width:100%;margin-bottom:24px;}
+    .hero-ctas{flex-direction:column;gap:12px;width:100%;}
+    .hero-ctas .btn-pill{width:100%;justify-content:center;}
+    .hero-visual{min-height:240px;}
+    .hero-bottle{height:68%;max-height:220px;}
+
+    .manifesto{padding:36px 20px;gap:.3em;}
+    .manifesto .line{font-size:clamp(1.15rem,5vw,1.6rem);}
+    .manifesto .line.mega{font-size:clamp(2.6rem,16vw,4.4rem);margin:.1em 0;}
+
+    .about{padding:8px 20px 40px;}
+    .about-grid{grid-template-columns:1fr;gap:28px;margin-bottom:36px;text-align:center;}
+    .about p{max-width:100%;margin:0 auto;}
+    .badge-cluster{
+      position:static;height:auto;display:flex;flex-wrap:wrap;
+      justify-content:center;gap:10px;
+    }
+    .badge{position:static;animation:none;}
+
+    .pillar-grid{grid-template-columns:1fr;gap:14px;}
+    .pillar-card{padding:22px 20px;}
+
+    .flavours{padding:8px 20px 40px;}
+    .flavours-head{margin-bottom:28px;}
+    .flav-row{gap:18px;padding:8px 4px 26px;}
+    .flav-card{min-width:210px;flex:0 0 210px;padding:28px 18px 22px;}
+
+    .age-pin{padding:40px 20px;}
+    .age-head p{max-width:100%;}
+    .re-item{padding:18px 4px;}
+    .re-panel{flex-direction:column;text-align:center;gap:14px;padding:20px;}
+    .re-panel .txt p{max-width:100%;}
+
+    .find{padding:40px 20px;}
+    .find-ctas{flex-direction:column;width:100%;}
+    .find-ctas .btn-pill{width:100%;justify-content:center;}
+    .qr-card{max-width:220px;}
+
+    .final{padding:40px 20px 32px;gap:.4em;}
+    .final .logo{margin:2vh auto 1.6vh;}
+    .final .btn-pill{width:100%;justify-content:center;}
+
+    footer{padding:28px clamp(16px,5vw,28px) 22px;}
+    .foot-top{flex-direction:column;text-align:center;gap:20px;padding-bottom:20px;}
+    .foot-links{justify-content:center;}
+    .foot-bottom{flex-direction:column;text-align:center;gap:12px;padding-top:16px;}
+  }
+
+  @media (max-width:420px){
+    .wrap{padding:0 16px;}
+    .hero h2{font-size:clamp(2.1rem,10vw,2.7rem);}
+    .flav-card{min-width:180px;flex:0 0 180px;}
+    .badge{font-size:.78rem;padding:10px 16px;}
+  }
+
+  /* =====================================================
+     UPGRADE LAYER — bolder, Coke-style product feel
+     ===================================================== */
+  nav{position:sticky;top:0;z-index:50;background:rgba(243,235,221,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}
+  .brand-logo{background:var(--ink);border-color:transparent;}
+  .nav-cta{background:var(--f-cola);}
+  .card-section{box-shadow:0 30px 60px -34px rgba(40,20,0,.45);}
+
+  /* hero */
+  .hero-bg-lemon{background:linear-gradient(155deg,#ffd91a 0%,#d9a400 55%,#6b4d00 100%);}
+  .hero{min-height:92vh;}
+  .hero h2{font-size:clamp(3.2rem,8.4vw,6.6rem);}
+  .hero-visual{min-height:540px;}
+  .hero-bottle{height:100%;max-height:560px;filter:drop-shadow(0 50px 45px rgba(0,0,0,.45));}
+  .hero-visual::before{width:92%;background:radial-gradient(circle,rgba(255,255,255,.5) 0%,rgba(255,255,255,0) 66%);}
+  .swoosh{position:absolute;inset:-6% -14% -6% -14%;width:128%;height:112%;z-index:0;pointer-events:none;}
+  .fizz-field{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;}
+  .fizz-field span{position:absolute;bottom:-30px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14);animation:rise linear infinite;}
+  @keyframes rise{0%{transform:translateY(0) translateX(0);opacity:0;}12%{opacity:.9;}100%{transform:translateY(-105vh) translateX(26px);opacity:0;}}
+
+  /* ribbon marquee */
+  .ribbon{background:var(--f-cola);color:#fff;overflow:hidden;transform:rotate(-1.4deg);margin:34px -2vw 10px;padding:18px 0;box-shadow:0 14px 30px -14px rgba(184,35,31,.7);position:relative;z-index:5;}
+  .ribbon-track{display:flex;width:max-content;animation:slide 32s linear infinite;}
+  .ribbon-track>div{display:flex;align-items:center;gap:26px;padding-right:26px;}
+  .ribbon span{font-family:'Comfortaa',sans-serif;font-weight:700;font-size:clamp(1.3rem,3vw,2.2rem);white-space:nowrap;}
+  .ribbon i{width:14px;height:14px;border-radius:50%;background:#fff;flex:none;opacity:.9;}
+  @keyframes slide{to{transform:translateX(-50%);}}
+
+  /* pillars 6-up */
+  @media (min-width:961px){.pillar-grid{grid-template-columns:repeat(6,1fr);gap:14px;}.pillar-card{padding:24px 16px;}}
+  .pillar-card{box-shadow:0 22px 34px -22px rgba(0,0,0,.5);}
+  .p-lemon{background:linear-gradient(160deg,var(--f-lemonade),var(--f-lemonade-deep));color:#2a1f00;}
+  .p-lemon p{color:#2a1f00;}
+  .b6{background:var(--f-lemonade);color:#2a1f00;bottom:38%;right:30%;animation-delay:1s;}
+
+  /* flavour cards: saturated colour, bigger bottles */
+  .flav-row{padding:44px 2vw 34px;gap:22px;}
+  .flav-card{min-width:260px;flex-basis:260px;background:linear-gradient(165deg,var(--tint) 0%,var(--deep,var(--tint)) 100%);padding:26px 20px 26px;box-shadow:0 26px 40px -24px var(--deep,#000);}
+  .flav-card::before{background:#fff;opacity:.38;top:6%;width:170px;height:170px;}
+  .flav-card img{width:150px;margin:-52px auto 14px;filter:drop-shadow(0 22px 20px rgba(0,0,0,.4));}
+  .flav-word,.flav-desc{color:#fff;}
+  .flav-word{font-size:1.6rem;}
+  .flav-desc{opacity:.9;min-height:3.2em;}
+  .flav-pill{background:#fff;color:var(--deep,#000);}
+  .flav-card.lem .flav-word,.flav-card.lem .flav-desc{color:#2a1f00;}
+  .flav-card.lem .flav-pill{color:#2a1f00;}
+  .new-tag{position:absolute;top:14px;right:14px;z-index:3;background:var(--f-cola);color:#fff;font-weight:800;font-size:.68rem;letter-spacing:.08em;padding:6px 12px;border-radius:100px;transform:rotate(6deg);box-shadow:0 4px 0 var(--f-cola-deep);}
+  .new-tag.static{position:static;display:inline-block;margin-bottom:14px;}
+
+  /* lemonade launch */
+  .lemon-drop{background:linear-gradient(135deg,#ffe14d 0%,var(--f-lemonade) 55%,#e0a800 100%);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,5vw,70px);align-items:center;padding:clamp(28px,5vw,60px);color:#2a1f00;}
+  .lemon-photo img{width:100%;max-width:420px;margin:0 auto;border-radius:30px;transform:rotate(-3deg);box-shadow:0 34px 50px -26px rgba(90,60,0,.7);border:6px solid #fff;}
+  .lemon-copy h2{font-size:clamp(2.2rem,5.4vw,4.2rem);}
+  .lemon-copy p{margin:18px 0 26px;max-width:420px;line-height:1.65;}
+
+  /* crew */
+  .crew{background:#1f1a16;color:#fff;padding:clamp(40px,7vw,84px) clamp(18px,4vw,56px);}
+  .crew-head{text-align:center;margin-bottom:clamp(28px,5vw,54px);}
+  .crew-head h2{font-size:clamp(2.4rem,6vw,4.6rem);}
+  .crew-head .script{font-size:clamp(1.5rem,3vw,2.2rem);color:var(--gold);margin-top:8px;}
+  .crew-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
+  .crew-card{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:2/3.1;background:var(--cd);transition:transform .35s var(--bounce);}
+  .crew-card:hover{transform:translateY(-10px) rotate(-.6deg);}
+  .crew-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s var(--ease);}
+  .crew-card:hover .crew-photo{transform:scale(1.05);}
+  .crew-card::before{content:'';position:absolute;inset:0;z-index:1;background:var(--c);mix-blend-mode:multiply;opacity:.62;}
+  .crew-card::after{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,transparent 45%,var(--cd) 100%);}
+  .crew-bottle{position:absolute;z-index:3;right:6px;bottom:64px;width:34%;filter:drop-shadow(0 14px 14px rgba(0,0,0,.5));transition:transform .4s var(--bounce);}
+  .crew-card:hover .crew-bottle{transform:translateY(-12px) rotate(8deg) scale(1.08);}
+  .crew-info{position:absolute;z-index:4;left:16px;right:16px;bottom:16px;display:flex;flex-direction:column;gap:2px;}
+  .crew-info h3{font-size:1.7rem;}
+  .crew-re{font-family:'Caveat',cursive;font-weight:700;font-size:1.3rem;color:#fff;opacity:.95;}
+  .crew-fl{font-size:.74rem;font-weight:700;opacity:.85;}
+  .gsap-ready .crew-card{opacity:0;transform:translateY(18px);}
+
+  /* campaign reel */
+  .reel{padding:clamp(40px,7vw,80px) 0 clamp(28px,4vw,48px);overflow:hidden;}
+  .reel-head{text-align:center;padding:0 20px;margin-bottom:clamp(24px,4vw,44px);}
+  .reel-head h2{font-size:clamp(1.8rem,4.6vw,3.4rem);max-width:760px;margin:0 auto;}
+  .reel-head .script{color:var(--f-cola);font-size:1.15em;}
+  .reel-track{display:flex;width:max-content;animation:slide 60s linear infinite;}
+  .reel-track:hover{animation-play-state:paused;}
+  .reel-track>div{display:flex;gap:18px;padding-right:18px;}
+  .reel-track img{width:clamp(210px,24vw,300px);aspect-ratio:4/5;object-fit:cover;border-radius:26px;box-shadow:0 24px 36px -22px rgba(0,0,0,.55);}
+  .reel-track img:nth-child(odd){transform:rotate(-1.6deg);}
+  .reel-track img:nth-child(even){transform:rotate(1.6deg) translateY(10px);}
+
+  .age-scroll-mode .re-item{padding:9px 6px;}
+  .age-scroll-mode .re-panel{max-height:0;}
+  .age-scroll-mode .re-panel.open{max-height:130px;}
+
+  @media (max-width:960px){
+    .crew-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;gap:14px;}
+    .crew-card{flex:0 0 72%;scroll-snap-align:center;}
+    .lemon-drop{grid-template-columns:1fr;text-align:center;}
+    .lemon-copy p{margin-left:auto;margin-right:auto;}
+    .lemon-copy .find-ctas{justify-content:center;}
+    .hero-visual{min-height:340px;}.hero-bottle{max-height:330px;}
+  }
+  @media (max-width:680px){ .flav-card{min-width:220px;flex-basis:220px;} .flav-card img{width:120px;} .ribbon{margin:22px -4vw 6px;padding:12px 0;} }
+  @media (prefers-reduced-motion:reduce){ .ribbon-track,.reel-track,.fizz-field span{animation:none;} }
+
+  /* flavour spotlights: every flavour gets the same full-width feature */
+  .spot{background:linear-gradient(135deg,var(--c),var(--cd));color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,70px);align-items:center;padding:clamp(28px,5vw,64px);}
+  .spot.dark{color:#2a1f00;}
+  .spot.flip .spot-photo{order:2;}
+  .spot-photo{position:relative;max-width:440px;width:100%;margin:0 auto;}
+  .spot-photo>img:first-child{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:30px;border:6px solid #fff;transform:rotate(-2.5deg);box-shadow:0 34px 50px -26px rgba(0,0,0,.6);}
+  .spot.flip .spot-photo>img:first-child{transform:rotate(2.5deg);}
+  .spot-bottle{position:absolute;right:-9%;bottom:-6%;width:34%;filter:drop-shadow(0 24px 22px rgba(0,0,0,.45));}
+  .spot-fl{display:inline-block;background:rgba(255,255,255,.2);padding:7px 16px;border-radius:100px;font-weight:700;font-size:.76rem;margin-bottom:14px;}
+  .spot h2{font-size:clamp(2.8rem,7.4vw,6rem);}
+  .spot p{margin:16px 0 28px;max-width:400px;line-height:1.65;font-size:1.05rem;}
+  @media (max-width:860px){.spot{grid-template-columns:1fr;text-align:center;}.spot.flip .spot-photo{order:0;}.spot p{margin-left:auto;margin-right:auto;}.spot-photo{max-width:320px;}.spot .btn-pill{width:100%;justify-content:center;}}
+
+  /* ===== NEW HERO: vibrant, welcoming, story first ===== */
+  .hero2{position:relative;overflow:hidden;color:#fff;background:radial-gradient(circle at 80% 20%,#ff5a4f 0%,rgba(255,90,79,0) 45%),linear-gradient(150deg,#e53935 0%,#b8231f 55%,#86100d 100%);padding:clamp(34px,5vw,72px) clamp(18px,4vw,56px) clamp(26px,4vw,48px);}
+  .hero2::before{content:'';position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.14) 2px,transparent 2.5px) 0 0/34px 34px;opacity:.55;pointer-events:none;}
+  .h2-grid{position:relative;z-index:3;display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(24px,4vw,60px);align-items:center;}
+  .h2-tag{display:inline-block;background:#fff;color:var(--f-cola-deep);font-family:'Comfortaa',sans-serif;font-weight:700;padding:8px 18px;border-radius:100px;font-size:.85rem;box-shadow:0 5px 0 rgba(0,0,0,.25);animation:wob 3.6s ease-in-out infinite;}
+  @keyframes wob{50%{transform:rotate(-2deg) translateY(-3px);}}
+  .hero2 h1{font-size:clamp(2.6rem,6.2vw,5rem);margin:20px 0 6px;text-shadow:0 8px 24px rgba(60,0,0,.35);}
+  .hero2 h1 .pop{color:#ffd91a;display:inline-block;transform:rotate(-3deg);}
+  .h2-script{font-size:clamp(2.4rem,5.4vw,4rem);color:#ffe27a;line-height:1;margin-bottom:14px;}
+  .h2-p{max-width:470px;line-height:1.7;font-size:1.05rem;margin-bottom:26px;opacity:.95;}
+  .h2-call{display:flex;flex-direction:column;gap:2px;margin-top:26px;font-size:clamp(1.3rem,2.4vw,1.75rem);}
+  .h2-call span{opacity:0;transform:translateX(-14px);animation:callin .7s var(--ease) forwards;}
+  .h2-call span:nth-child(1){animation-delay:.9s}.h2-call span:nth-child(2){animation-delay:1.9s}.h2-call span:nth-child(3){animation-delay:2.9s}
+  .h2-call em{font-style:normal;color:#ffd91a;}
+  @keyframes callin{to{opacity:1;transform:none;}}
+  .h2-visual{position:relative;padding:4% 4% 8% 2%;animation:stagein 1s var(--bounce) both;}
+  @keyframes stagein{from{opacity:0;transform:scale(.88) rotate(2deg);}}
+  .h2-stage{position:relative;z-index:2;background:#fff;border-radius:34px;padding:2% 1%;transform:rotate(-1.6deg);box-shadow:0 44px 70px -30px rgba(40,0,0,.7);}
+  .h2-stage img{width:100%;display:block;border-radius:26px;}
+  .h2-card{position:absolute;inset:6% 2% 10% 4%;border-radius:36px;z-index:1;}
+  .h2-card.c1{background:var(--f-blackcurrant);transform:rotate(5deg) translate(4%,-3%);}
+  .h2-card.c2{background:var(--f-orange);transform:rotate(-5deg) translate(-3%,3%);}
+  .h2-card.c3{background:#ffd91a;transform:rotate(1.5deg) translate(6%,5%);}
+  .h2-pride{position:absolute;z-index:4;top:-3%;left:-2%;width:clamp(70px,11vw,120px);animation:spin 26s linear infinite;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35));}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .h2-new{position:absolute;z-index:4;right:-1%;bottom:0;width:clamp(70px,13vw,150px);transform:rotate(7deg);text-align:center;}
+  .h2-new img{width:100%;filter:drop-shadow(0 22px 18px rgba(0,0,0,.45));}
+  .h2-new .new-tag{position:absolute;top:0;left:-18%;}
+  .h2-chips{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:clamp(22px,3vw,40px);}
+  .h2-chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.96);color:#1a1a1a;padding:9px 16px;border-radius:100px;font-size:.78rem;box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .25s var(--bounce);}
+  .h2-chip:hover{transform:translateY(-4px) rotate(-1.5deg);}
+  .h2-chip i{width:12px;height:12px;border-radius:50%;flex:none;}
+  .h2-chip b{font-family:'Caveat',cursive;font-size:1.35rem;line-height:1;}
+  .h2-chip span{opacity:.65;}
+  @media (max-width:900px){.h2-grid{grid-template-columns:1fr;text-align:center}.h2-p{margin-left:auto;margin-right:auto}.h2-call{align-items:center}.hero2 .hero-ctas{justify-content:center}.hero2 .hero-ctas .btn-pill{width:100%;justify-content:center}.h2-visual{max-width:560px;margin:0 auto;width:100%}}
+  @media (prefers-reduced-motion:reduce){.h2-call span{opacity:1;transform:none;animation:none}.h2-pride,.h2-tag,.h2-visual{animation:none}}
+
+  /* Caveat Bold for slogans & key messages (per brand typography guide) */
+  .ribbon span{font-family:'Caveat',cursive;font-weight:700;font-size:clamp(1.9rem,4vw,3rem);}
+  .spot h2{font-family:'Caveat',cursive;font-weight:700;font-size:clamp(4.2rem,12vw,8.4rem);line-height:.88;letter-spacing:0;}
+  .pillar-card h3{font-family:'Caveat',cursive;font-weight:700;font-size:2.1rem;line-height:1;}
+  .flav-word{font-family:'Caveat',cursive;font-size:2rem;line-height:1;}
+  .re-item .word{font-family:'Caveat',cursive;font-size:clamp(1.9rem,3.8vw,2.9rem);line-height:1;}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="brand-logo">
+    <img src="assets/gold option 1_ (2).png" alt="AfriPOP">
+  </div>
+  <div class="nav-links">
+    <a href="#flavours">Products</a>
+    <a href="#about">The Movement</a>
+    <a href="#age">The Age of RE</a>
+    <a href="#crew">The Crew</a>
+    <a href="#find">Community</a>
+  </div>
+  <a href="#find" class="nav-cta">Find AfriPOP</a>
+</nav>
+
+<!-- HERO -->
+<header class="card-section hero2" id="top">
+  <div class="fizz-field" id="fizz2" aria-hidden="true"></div>
+  <div class="wrap h2-grid">
+    <div class="h2-copy">
+      <span class="h2-tag">#RefreshOurPride</span>
+      <h1>Proudly African.<br>Made to <span class="pop">POP.</span></h1>
+      <div class="script h2-script">Refresh Our Pride!</div>
+      <p class="h2-p">AfriPOP is more than a drink. It’s a celebration of who we are and where we’re going — six flavours, one proudly Kenyan-owned soul.</p>
+      <div class="hero-ctas">
+        <a href="#find" class="btn-pill btn-solid-dark">Find AfriPOP near you →</a>
+        <a href="#showcase" class="btn-pill btn-outline-white">Meet the flavours</a>
+      </div>
+      <div class="h2-call script" aria-label="Who are we? African. What does it mean? I can. What will we do? I will.">
+        <span>Who are we? <em>AFRICAN.</em></span><span>What does it mean? <em>I CAN.</em></span><span>What will we do? <em>I WILL.</em></span>
+      </div>
+    </div>
+    <div class="h2-visual">
+      <div class="h2-card c1"></div><div class="h2-card c2"></div><div class="h2-card c3"></div>
+      <div class="h2-stage"><img src="assets/pacshot-hero.jpg" alt="The AfriPOP range: Cola, Orange, Lemon Lime, Ginger and Blackcurrant"></div>
+      <img class="h2-pride" src="assets/Pride africa.png" alt="" aria-hidden="true">
+      <div class="h2-new"><img src="assets/Lemonade.png" alt="AfriPOP Lemonade"><span class="new-tag static">New</span></div>
+    </div>
+  </div>
+  <div class="wrap h2-chips"><a href="#spotlights" class="h2-chip"><i style="background:#e53935"></i><b>Rebuild</b><span>Cola</span></a><a href="#spotlights" class="h2-chip"><i style="background:#ff8a00"></i><b>Rejoice</b><span>Orange</span></a><a href="#spotlights" class="h2-chip"><i style="background:#6d4c41"></i><b>Reignite</b><span>Ginger</span></a><a href="#spotlights" class="h2-chip"><i style="background:#21b14b"></i><b>Refresh</b><span>Lemon Lime</span></a><a href="#spotlights" class="h2-chip"><i style="background:#7b1fa2"></i><b>Reimagine</b><span>Blackcurrant</span></a><a href="#spotlights" class="h2-chip"><i style="background:#f7c600"></i><b>Recharge</b><span>Lemonade</span></a></div>
+</header>
+
+<!-- RIBBON -->
+<div class="ribbon" aria-hidden="true"><div class="ribbon-track"><div><span>Refresh Our Pride</span><i></i><span>Rebuild</span><i></i><span>Rejoice</span><i></i><span>Reignite</span><i></i><span>Refresh</span><i></i><span>Reimagine</span><i></i><span>Recharge</span><i></i></div><div><span>Refresh Our Pride</span><i></i><span>Rebuild</span><i></i><span>Rejoice</span><i></i><span>Reignite</span><i></i><span>Refresh</span><i></i><span>Reimagine</span><i></i><span>Recharge</span><i></i></div></div></div>
+
+<!-- FLAVOUR SHOWCASE (former hero) -->
+<section class="card-section hero" id="showcase">
+  <div class="hero-bg-layer hero-bg-gold active" data-flavor="gold"></div>
+  <div class="hero-bg-layer hero-bg-cola" data-flavor="Cola"></div>
+  <div class="hero-bg-layer hero-bg-orange" data-flavor="Orange"></div>
+  <div class="hero-bg-layer hero-bg-ginger" data-flavor="Ginger"></div>
+  <div class="hero-bg-layer hero-bg-lime" data-flavor="Lemon Lime"></div>
+  <div class="hero-bg-layer hero-bg-currant" data-flavor="Blackcurrant"></div>
+  <div class="hero-glow glow-cola"></div>
+  <div class="hero-glow glow-orange"></div>
+  <div class="hero-glow glow-ginger"></div>
+  <div class="hero-glow glow-lime"></div>
+  <div class="hero-glow glow-currant"></div>
+  <div class="fizz-field" id="fizz" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative;z-index:3;">
+    <div class="hero-topbar">
+      <div class="hero-dots" id="heroDots"></div>
+      <div class="hero-progress"><span id="heroNum">01</span><span class="track"></span><span>→</span></div>
+    </div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="hero-flavor-tag"><span class="dot" id="heroTagDot"></span><span id="heroTagText">Cola</span></div>
+        <div class="hero-lead">Every generation has that one thing that defines it.</div>
+        <h2>Our moment<br>begins with RE.</h2>
+        <div class="hero-script script">Refresh Our Pride.</div>
+        <p class="hero-desc">Six flavours. Six stories. One drink. AfriPOP is proudly Kenyan owned — welcome to the Age of RE.</p>
+        <div class="hero-ctas">
+          <a href="#age" class="btn-pill btn-outline-white">Enter the Age of RE</a>
+          <a href="#flavours" class="btn-pill btn-solid-dark">Explore AfriPOP →</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <svg class="swoosh" viewBox="0 0 600 500" aria-hidden="true"><path d="M-20 380 C 120 470, 300 460, 420 330 S 600 120, 640 60" fill="none" stroke="rgba(255,255,255,.34)" stroke-width="46" stroke-linecap="round"/><path d="M-20 430 C 140 520, 330 500, 450 380 S 610 190, 650 140" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="22" stroke-linecap="round"/></svg>
+        <img class="hero-bottle active" data-flavor="Cola" src="assets/cola.png" alt="AfriPOP Cola bottle">
+        <img class="hero-bottle" data-flavor="Orange" src="assets/Orange.png" alt="AfriPOP Orange bottle">
+        <img class="hero-bottle" data-flavor="Ginger" src="assets/Ginger.png" alt="AfriPOP Ginger bottle">
+        <img class="hero-bottle" data-flavor="Lemon Lime" src="assets/Lemonlime.png" alt="AfriPOP Lemon Lime bottle">
+        <img class="hero-bottle" data-flavor="Blackcurrant" src="assets/Blackcurrant.png" alt="AfriPOP Blackcurrant bottle">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto" id="manifesto">
+  <div class="line">Every generation has that one thing that defines it.</div>
+  <div class="line">Our moment is now.</div>
+  <div class="line">And it begins with two letters —</div>
+  <div class="line mega in-view">RE.</div>
+</section>
+
+<!-- ABOUT + PILLARS -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-intro">
+        <div class="eyebrow" style="color:var(--f-cola);">African — I Can</div>
+        <h2>African — I Can.<br>African — I Will.</h2>
+        <p>The future will not be imported. <b>The future will be created</b> — by a generation that builds its own culture, sound and identity, one bottle at a time.</p>
+      </div>
+      <div class="badge-cluster">
+        <div class="badge b1">Rebuild</div>
+        <div class="badge b2">Rejoice</div>
+        <div class="badge b3">Reignite</div>
+        <div class="badge b4">Refresh</div>
+        <div class="badge b5">Reimagine</div>
+        <div class="badge b6">Recharge</div>
+      </div>
+    </div>
+
+    <div class="pillar-grid">
+      <div class="pillar-card p-cola"><div class="pnum">01 · COLA</div><h3>Rebuild</h3><p>Feel alive with our bold, classic, unapologetically African flavour.</p></div>
+      <div class="pillar-card p-orange"><div class="pnum">02 · ORANGE</div><h3>Rejoice</h3><p>Bring the light — taste the warmth of African sunshine.</p></div>
+      <div class="pillar-card p-ginger"><div class="pnum">03 · GINGER</div><h3>Reignite</h3><p>Rooted in heritage. The fire inside of us.</p></div>
+      <div class="pillar-card p-lime"><div class="pnum">04 · LEMON LIME</div><h3>Refresh</h3><p>So cool. So fresh. So bright.</p></div>
+      <div class="pillar-card p-currant"><div class="pnum">05 · BLACKCURRANT</div><h3>Reimagine</h3><p>Creative. Bold. Unexpected. Feel the hype.</p></div>
+      <div class="pillar-card p-lemon"><div class="pnum">06 · LEMONADE</div><h3>Recharge</h3><p>The category disruptor. Social, uplifting and premium — enjoy it on its own or as the mixer that lifts the whole round.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FLAVOURS -->
+<section class="flavours" id="flavours">
+  <div class="wrap">
+    <div class="flavours-head">
+      <div class="eyebrow" style="color:var(--f-cola);">Six Flavours. Six Personalities.</div>
+      <h2>Pick your Flavour.</h2>
+    </div>
+    <div class="flav-row">
+
+      <div class="flav-card" style="--tint:var(--f-cola);--deep:var(--f-cola-deep)">
+        <img src="assets/cola.png" alt="AfriPOP Cola">
+        <div class="flav-word">Rebuild</div>
+        <div class="flav-desc">Feel alive with our bold, classic, unapologetically African flavour.</div>
+        <div class="flav-pill">Cola →</div>
+      </div>
+
+      <div class="flav-card" style="--tint:var(--f-orange);--deep:var(--f-orange-deep)">
+        <img src="assets/Orange.png" alt="AfriPOP Orange">
+        <div class="flav-word">Rejoice</div>
+        <div class="flav-desc">Bring the light — taste the warmth of African sunshine.</div>
+        <div class="flav-pill">Orange →</div>
+      </div>
+
+      <div class="flav-card" style="--tint:var(--f-ginger);--deep:var(--f-ginger-deep)">
+        <img src="assets/Ginger.png" alt="AfriPOP Ginger">
+        <div class="flav-word">Reignite</div>
+        <div class="flav-desc">Rooted in heritage. The fire inside of us.</div>
+        <div class="flav-pill">Ginger →</div>
+      </div>
+
+      <div class="flav-card" style="--tint:var(--f-limelime);--deep:var(--f-limelime-deep)">
+        <img src="assets/Lemonlime.png" alt="AfriPOP Lemon Lime">
+        <div class="flav-word">Refresh</div>
+        <div class="flav-desc">So cool. So fresh. So bright.</div>
+        <div class="flav-pill">Lemon Lime →</div>
+      </div>
+
+      <div class="flav-card" style="--tint:var(--f-blackcurrant);--deep:var(--f-blackcurrant-deep)">
+        <img src="assets/Blackcurrant.png" alt="AfriPOP Blackcurrant">
+        <div class="flav-word">Reimagine</div>
+        <div class="flav-desc">Creative. Bold. Unexpected. Feel the hype.</div>
+        <div class="flav-pill">Blackcurrant →</div>
+      </div>
+
+      <div class="flav-card lem" style="--tint:var(--f-lemonade);--deep:var(--f-lemonade-deep)">
+        <span class="new-tag">New</span>
+        <img src="assets/Lemonade.png" alt="AfriPOP Lemonade">
+        <div class="flav-word">Recharge</div>
+        <div class="flav-desc">The category disruptor. Social, uplifting and premium — enjoy it on its own or as the mixer that lifts the whole round.</div>
+        <div class="flav-pill">Lemonade →</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FLAVOUR SPOTLIGHTS -->
+<section class="card-section spot" style="--c:var(--f-cola);--cd:var(--f-cola-deep)">
+  <div class="spot-photo"><img src="assets/ad-cola.jpg" alt="AfriPOP Cola" loading="lazy"><img class="spot-bottle" src="assets/cola.png" alt="AfriPOP Cola bottle" loading="lazy"></div>
+  <div class="spot-copy"><span class="spot-fl">Cola</span><h2>Rebuild.</h2><p>Feel alive with our bold, classic, unapologetically African flavour.</p><a href="#find" class="btn-pill btn-solid-dark">Find Cola cold →</a></div>
+</section>
+<section class="card-section spot flip" style="--c:var(--f-orange);--cd:var(--f-orange-deep)">
+  <div class="spot-photo"><img src="assets/ad-orange.jpg" alt="AfriPOP Orange" loading="lazy"><img class="spot-bottle" src="assets/Orange.png" alt="AfriPOP Orange bottle" loading="lazy"></div>
+  <div class="spot-copy"><span class="spot-fl">Orange</span><h2>Rejoice.</h2><p>Bring the light — taste the warmth of African sunshine.</p><a href="#find" class="btn-pill btn-solid-dark">Find Orange cold →</a></div>
+</section>
+<section class="card-section spot" style="--c:var(--f-ginger);--cd:var(--f-ginger-deep)">
+  <div class="spot-photo"><img src="assets/ad-ginger.jpg" alt="AfriPOP Ginger" loading="lazy"><img class="spot-bottle" src="assets/Ginger.png" alt="AfriPOP Ginger bottle" loading="lazy"></div>
+  <div class="spot-copy"><span class="spot-fl">Ginger</span><h2>Reignite.</h2><p>Rooted in heritage. The fire inside of us.</p><a href="#find" class="btn-pill btn-solid-dark">Find Ginger cold →</a></div>
+</section>
+<section class="card-section spot flip" style="--c:var(--f-limelime);--cd:var(--f-limelime-deep)">
+  <div class="spot-photo"><img src="assets/ad-lime.jpg" alt="AfriPOP Lemon Lime" loading="lazy"><img class="spot-bottle" src="assets/Lemonlime.png" alt="AfriPOP Lemon Lime bottle" loading="lazy"></div>
+  <div class="spot-copy"><span class="spot-fl">Lemon Lime</span><h2>Refresh.</h2><p>So cool. So fresh. So bright.</p><a href="#find" class="btn-pill btn-solid-dark">Find Lemon Lime cold →</a></div>
+</section>
+<section class="card-section spot" style="--c:var(--f-blackcurrant);--cd:var(--f-blackcurrant-deep)">
+  <div class="spot-photo"><img src="assets/ad-currant.jpg" alt="AfriPOP Blackcurrant" loading="lazy"><img class="spot-bottle" src="assets/Blackcurrant.png" alt="AfriPOP Blackcurrant bottle" loading="lazy"></div>
+  <div class="spot-copy"><span class="spot-fl">Blackcurrant</span><h2>Reimagine.</h2><p>Creative. Bold. Unexpected. Feel the hype.</p><a href="#find" class="btn-pill btn-solid-dark">Find Blackcurrant cold →</a></div>
+</section>
+<section class="card-section spot dark flip" style="--c:var(--f-lemonade);--cd:var(--f-lemonade-deep)">
+  <div class="spot-photo"><img src="assets/lemonade-studio.jpg" alt="AfriPOP Lemonade" loading="lazy"><img class="spot-bottle" src="assets/Lemonade.png" alt="AfriPOP Lemonade bottle" loading="lazy"></div>
+  <div class="spot-copy"><span class="spot-fl">Lemonade · New</span><h2>Recharge.</h2><p>The category disruptor. Social, uplifting and premium — enjoy it on its own or as the mixer that lifts the whole round.</p><a href="#find" class="btn-pill btn-solid-dark">Find Lemonade cold →</a></div>
+</section>
+
+<!-- AGE OF RE -->
+<section class="age" id="age">
+  <div class="age-pin" id="agePin">
+    <div class="age-head">
+      <div class="eyebrow">The Age of RE</div>
+      <h2>Six stories.<br>One drink.</h2>
+      <p>Every AfriPOP flavour carries its own RE. <span id="ageHint">Tap one to hear what it stands for.</span></p>
+    </div>
+    <div class="re-list" id="reList">
+      <div class="re-item" data-flavor="Cola" data-tag="#e53935" data-img="assets/cola.png" data-desc="Feel alive with our bold, classic, unapologetically African flavour.">
+        <span class="word">Rebuild</span><span class="flavor-tag">Cola</span>
+      </div>
+      <div class="re-item" data-flavor="Orange" data-tag="#ff8a00" data-img="assets/Orange.png" data-desc="Bring the light — taste the warmth of African sunshine.">
+        <span class="word">Rejoice</span><span class="flavor-tag">Orange</span>
+      </div>
+      <div class="re-item" data-flavor="Ginger" data-tag="#6d4c41" data-img="assets/Ginger.png" data-desc="Rooted in heritage. The fire inside of us.">
+        <span class="word">Reignite</span><span class="flavor-tag">Ginger</span>
+      </div>
+      <div class="re-item" data-flavor="Lemon Lime" data-tag="#21b14b" data-img="assets/Lemonlime.png" data-desc="So cool. So fresh. So bright.">
+        <span class="word">Refresh</span><span class="flavor-tag">Lemon Lime</span>
+      </div>
+      <div class="re-item" data-flavor="Blackcurrant" data-tag="#7b1fa2" data-img="assets/Blackcurrant.png" data-desc="Creative. Bold. Unexpected. Feel the hype.">
+        <span class="word">Reimagine</span><span class="flavor-tag">Blackcurrant</span>
+      </div>
+      <div class="re-item" data-flavor="Lemonade" data-tag="#f7c600" data-img="assets/Lemonade.png" data-desc="The category disruptor. Social, uplifting and premium — enjoy it on its own or as the mixer that lifts the whole round.">
+        <span class="word">Recharge</span><span class="flavor-tag">Lemonade</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREW -->
+<section class="card-section crew" id="crew">
+  <div class="crew-head">
+    <h2>Meet the crew.</h2>
+    <p class="script">The faces of the Age of RE.</p>
+  </div>
+  <div class="crew-grid">
+    <article class="crew-card" style="--c:var(--f-ginger);--cd:var(--f-ginger-deep)">
+      <img class="crew-photo" src="assets/crew-deroh.jpg" alt="Deroh, the face of AfriPOP Ginger" loading="lazy">
+      <img class="crew-bottle" src="assets/Ginger.png" alt="" loading="lazy">
+      <div class="crew-info"><span class="crew-re">Reignite</span><h3>Deroh</h3><span class="crew-fl">Ginger</span></div>
+    </article>
+    <article class="crew-card" style="--c:var(--f-cola);--cd:var(--f-cola-deep)">
+      <img class="crew-photo" src="assets/crew-brayo.jpg" alt="Brayo, the face of AfriPOP Cola" loading="lazy">
+      <img class="crew-bottle" src="assets/cola.png" alt="" loading="lazy">
+      <div class="crew-info"><span class="crew-re">Rebuild</span><h3>Brayo</h3><span class="crew-fl">Cola</span></div>
+    </article>
+    <article class="crew-card" style="--c:var(--f-blackcurrant);--cd:var(--f-blackcurrant-deep)">
+      <img class="crew-photo" src="assets/crew-zia.jpg" alt="Zia, the face of AfriPOP Blackcurrant" loading="lazy">
+      <img class="crew-bottle" src="assets/Blackcurrant.png" alt="" loading="lazy">
+      <div class="crew-info"><span class="crew-re">Reimagine</span><h3>Zia</h3><span class="crew-fl">Blackcurrant</span></div>
+    </article>
+    <article class="crew-card" style="--c:var(--f-limelime);--cd:var(--f-limelime-deep)">
+      <img class="crew-photo" src="assets/crew-shaz.jpg" alt="Shaz, the face of AfriPOP Lemon Lime" loading="lazy">
+      <img class="crew-bottle" src="assets/Lemonlime.png" alt="" loading="lazy">
+      <div class="crew-info"><span class="crew-re">Refresh</span><h3>Shaz</h3><span class="crew-fl">Lemon Lime</span></div>
+    </article>
+    <article class="crew-card" style="--c:var(--f-orange);--cd:var(--f-orange-deep)">
+      <img class="crew-photo" src="assets/crew-tee.jpg" alt="Tee, the face of AfriPOP Orange" loading="lazy">
+      <img class="crew-bottle" src="assets/Orange.png" alt="" loading="lazy">
+      <div class="crew-info"><span class="crew-re">Rejoice</span><h3>Tee</h3><span class="crew-fl">Orange</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- CAMPAIGN REEL -->
+<section class="reel" aria-label="AfriPOP campaign">
+  <div class="reel-head"><h2>Where are you getting your <span class="script">AfriPOP</span> from?</h2></div>
+  <div class="reel-track"><div><img src="assets/ad-cola.jpg" alt="AfriPOP campaign: Where are you getting your AfriPOP from?" loading="lazy"><img src="assets/ad-orange.jpg" alt="AfriPOP campaign: Where are you getting your AfriPOP from?" loading="lazy"><img src="assets/ad-ginger.jpg" alt="AfriPOP campaign: Where are you getting your AfriPOP from?" loading="lazy"><img src="assets/ad-lime.jpg" alt="AfriPOP campaign: Where are you getting your AfriPOP from?" loading="lazy"><img src="assets/ad-currant.jpg" alt="AfriPOP campaign: Where are you getting your AfriPOP from?" loading="lazy"><img src="assets/lemonade-studio.jpg" alt="AfriPOP Lemonade" loading="lazy"></div><div aria-hidden="true"><img src="assets/ad-cola.jpg" alt="AfriPOP campaign: Where are you getting your AfriPOP from?" loading="lazy"><img src="assets/ad-orange.jpg" alt="AfriPOP campaign: Where are you getting your AfriPOP from?" loading="lazy"><img src="assets/ad-ginger.jpg" alt="AfriPOP campaign: Where are you getting your AfriPOP from?" loading="lazy"><img src="assets/ad-lime.jpg" alt="AfriPOP campaign: Where are you getting your AfriPOP from?" loading="lazy"><img src="assets/ad-currant.jpg" alt="AfriPOP campaign: Where are you getting your AfriPOP from?" loading="lazy"><img src="assets/lemonade-studio.jpg" alt="AfriPOP Lemonade" loading="lazy"></div></div>
+</section>
+
+<!-- FIND AFRIPOP -->
+<section class="card-section find" id="find">
+  <div class="find-copy">
+    <div class="eyebrow" style="color:#8a6519;">Find Your AfriPOP</div>
+    <h2>Find it cold.</h2>
+    <p>Scan to find your nearest AfriPOP Store — every store that stocks AfriPOP cold, ready to refresh you.</p>
+    <div class="find-ctas">
+      <a href="#" class="btn-pill btn-solid-dark">Find AfriPOP near me →</a>
+      <a href="#" class="btn-pill btn-outline-dark">Use my location</a>
+    </div>
+  </div>
+  <div class="qr-wrap">
+    <div class="qr-card">
+      <img src="assets/BIDCO QR CODE.jpeg" alt="Scan to find your nearest AfriPOP Store">
+    </div>
+  </div>
+</section>
+
+<!-- FINAL STATEMENT -->
+<section class="final" id="finalStatement">
+  <div class="line">Six flavours.</div>
+  <div class="line">Six stories.</div>
+  <div class="line">One drink.</div>
+  <div class="line">AfriPOP.</div>
+  <div class="line">Proudly Kenyan owned.</div>
+  <div class="line script">Welcome to the Age of RE.</div>
+  <img class="logo" src="assets/gold option 1_ (2).png" alt="AfriPOP logo">
+  <a href="#find" class="btn-pill btn-solid-dark">Join the movement →</a>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="brand-logo" style="box-shadow:none;padding:0;background:transparent;border:none;backdrop-filter:none;">
+        <img src="assets/gold option 1_ (2).png" alt="AfriPOP" style="height:34px;">
+      </div>
+      <div class="foot-links">
+        <a href="#flavours">Products</a>
+        <a href="#about">The Movement</a>
+        <a href="#age">The Age of RE</a>
+        <a href="#crew">The Crew</a>
+        <a href="#find">Find AfriPOP</a>
+      </div>
+      <div class="foot-social">
+        <a href="https://www.facebook.com/Afripop.eastafrica/" target="_blank" rel="noopener" aria-label="AfriPOP on Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 8.5H17V5.5H15C13.067 5.5 11.5 7.067 11.5 9V11H9.5V14H11.5V19H14.5V14H16.5L17 11H14.5V9.25C14.5 8.836 14.836 8.5 15 8.5Z" fill="currentColor"/></svg>
+        </a>
+        <a href="https://www.instagram.com/afripop.eastafrica" target="_blank" rel="noopener" aria-label="AfriPOP on Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@afripop.eastafrica" target="_blank" rel="noopener" aria-label="AfriPOP on TikTok">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16.6 5.8c.6 1.6 1.9 2.8 3.5 3.1v2.6c-1.3 0-2.6-.4-3.6-1.1v5.4a5 5 0 1 1-4-4.9v2.7a2.3 2.3 0 1 0 1.6 2.2V3.5h2.4c0 .8.05 1.6.1 2.3Z" fill="currentColor"/></svg>
+        </a>
+        <span>@afripop.eastafrica</span>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>Proudly Kenyan owned.</span>
+      <img class="pride-mark" src="assets/Pride africa.png" alt="AfriPOP Mark">
+      <span>© Afripop East Africa</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js" crossorigin="anonymous"></script>
+
+<script>
+  const heroFlavors = [
+    { name:'Cola',         tag:'#e53935', layer:'hero-bg-cola' },
+    { name:'Orange',       tag:'#ff8a00', layer:'hero-bg-orange' },
+    { name:'Ginger',       tag:'#6d4c41', layer:'hero-bg-ginger' },
+    { name:'Lemon Lime',   tag:'#21b14b', layer:'hero-bg-lime' },
+    { name:'Blackcurrant', tag:'#7b1fa2', layer:'hero-bg-currant' },
+  ];
+  let heroIdx = 0;
+  let heroTimer = null;
+  const heroDotsEl = document.getElementById('heroDots');
+  const heroTagText = document.getElementById('heroTagText');
+  const heroTagDot = document.getElementById('heroTagDot');
+  const heroNum = document.getElementById('heroNum');
+  const heroBgLayers = document.querySelectorAll('.hero-bg-layer');
+  const heroBottles = document.querySelectorAll('.hero-bottle');
+
+  function renderHeroDots(){
+    heroDotsEl.innerHTML = '';
+    heroFlavors.forEach((f, i) => {
+      const b = document.createElement('button');
+      b.className = 'hero-dot' + (i === heroIdx ? ' active' : '');
+      b.setAttribute('aria-label', 'Show ' + f.name);
+      b.addEventListener('click', () => { heroIdx = i; updateHero(); restartHeroTimer(); });
+      heroDotsEl.appendChild(b);
+    });
+  }
+  function updateHero(){
+    const f = heroFlavors[heroIdx];
+    heroTagText.textContent = f.name;
+    heroTagDot.style.setProperty('--tag', f.tag);
+    heroNum.textContent = String(heroIdx + 1).padStart(2, '0');
+    heroBgLayers.forEach(layer => layer.classList.toggle('active', layer.classList.contains(f.layer)));
+    heroBottles.forEach(bottle => bottle.classList.toggle('active', bottle.dataset.flavor === f.name));
+    renderHeroDots();
+  }
+  function restartHeroTimer(){
+    clearInterval(heroTimer);
+    heroTimer = setInterval(() => {
+      heroIdx = (heroIdx + 1) % heroFlavors.length;
+      updateHero();
+    }, 4400);
+  }
+  updateHero();
+  restartHeroTimer();
+
+  // fizz bubbles rising behind the bottle
+  ['fizz','fizz2'].forEach(function(id){
+    const f=document.getElementById(id);
+    if(!f||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for(let i=0;i<22;i++){
+      const s=document.createElement('span'), z=6+Math.random()*16;
+      s.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${6+Math.random()*7}s;animation-delay:${-Math.random()*12}s`;
+      f.appendChild(s);
+    }
+  });
+
+  const gsapReady = !!(window.gsap && window.ScrollTrigger);
+  if (gsapReady) {
+    gsap.registerPlugin(ScrollTrigger);
+    document.documentElement.classList.add('gsap-ready');
+  }
+
+  // ---------- Smooth momentum scroll (desktop only; touch devices keep native scroll) ----------
+  let lenisInstance = null;
+  if (gsapReady && window.Lenis && window.matchMedia('(min-width: 861px) and (hover: hover)').matches) {
+    const lenis = new Lenis({ duration: .75, smoothWheel: true, syncTouch: false, touchMultiplier: 0 });
+    lenisInstance = lenis;
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0);
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href');
+        if (id.length < 2) return;
+        const target = document.querySelector(id);
+        if (target) { e.preventDefault(); lenis.scrollTo(target, { offset: -10, duration: 1.2 }); }
+      });
+    });
+  }
+
+  // ---------- Reveal-on-scroll helper (guards against fighting existing CSS hover transitions) ----------
+  function withHeldTransition(els, run) {
+    els.forEach(el => { el.dataset._t = el.style.transition; el.style.transition = 'none'; });
+    run(() => els.forEach(el => { el.style.transition = el.dataset._t || ''; delete el.dataset._t; }));
+  }
+  function revealOnScroll(selector, to, start) {
+    gsap.utils.toArray(selector).forEach(el => {
+      ScrollTrigger.create({
+        trigger: el, start: start || 'top 88%', once: true,
+        onEnter: () => withHeldTransition([el], restore => {
+          gsap.to(el, Object.assign({ duration: .55, ease: 'power3.out', clearProps: 'transform', onComplete: restore }, to));
+        }),
+      });
+    });
+  }
+
+  if (gsapReady) {
+    // Grouped, staggered card reveals
+    ['.pillar-card', '.flav-card', '.crew-card'].forEach(sel => {
+      ScrollTrigger.batch(sel, {
+        start: 'top 88%',
+        onEnter: batch => withHeldTransition(batch, restore => {
+          gsap.to(batch, { opacity: 1, y: 0, duration: .55, ease: 'power3.out', stagger: .06, overwrite: true, clearProps: 'transform', onComplete: restore });
+        }),
+      });
+    });
+
+    revealOnScroll('.about-intro', { opacity: 1, y: 0 });
+    revealOnScroll('.badge-cluster', { opacity: 1 }, 'top 90%');
+    revealOnScroll('.find-copy', { opacity: 1, x: 0 }, 'top 85%');
+    revealOnScroll('.qr-wrap', { opacity: 1, x: 0 }, 'top 85%');
+    revealOnScroll('.foot-top', { opacity: 1, y: 0 });
+    revealOnScroll('.foot-bottom', { opacity: 1, y: 0 });
+
+    // Hero: gentle parallax + recede-on-scroll, desktop only (matches the pin/scrub gating elsewhere)
+    ScrollTrigger.matchMedia({
+      '(min-width: 861px)': function () {
+        const heroTl = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+        heroTl
+          .to('.hero-visual', { yPercent: 7, ease: 'none' }, 0)
+          .to('.hero-glow', { yPercent: -12, ease: 'none' }, 0)
+          .to('.hero-copy', { opacity: .45, yPercent: -8, ease: 'none' }, 0);
+        return () => heroTl.scrollTrigger && heroTl.scrollTrigger.kill();
+      }
+    });
+  }
+
+  // ---------- Manifesto / Final line reveal ----------
+  const revealEls = document.querySelectorAll('.manifesto .line:not(.mega), .final .line');
+  if (gsapReady) {
+    revealEls.forEach(el => {
+      gsap.fromTo(el, { opacity: .12, y: 16 }, {
+        opacity: 1, y: 0, ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 90%', end: 'top 58%', scrub: true }
+      });
+    });
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
+    }, { threshold: .5 });
+    revealEls.forEach(el => io.observe(el));
+  }
+
+  // ---------- Age of RE ----------
+  const reList = document.getElementById('reList');
+  const ageHint = document.getElementById('ageHint');
+  const reItems = Array.from(reList.querySelectorAll('.re-item'));
+
+  function openStage(item, { autoClose = true } = {}) {
+    const tag = item.dataset.tag;
+    item.style.setProperty('--tag', tag);
+    item.classList.add('active');
+    let panel = item.nextElementSibling && item.nextElementSibling.classList.contains('re-panel') ? item.nextElementSibling : null;
+    if (!panel) {
+      panel = document.createElement('div');
+      panel.className = 're-panel';
+      panel.innerHTML = `<img src="${item.dataset.img}" alt="${item.dataset.flavor}"><div class="txt"><div class="flavor-h" style="color:${tag}">${item.dataset.flavor}</div><p>${item.dataset.desc}</p></div>`;
+      item.after(panel);
+    }
+    requestAnimationFrame(() => panel.classList.add('open'));
+    return panel;
+  }
+  function closeStage(item) {
+    item.classList.remove('active');
+    const panel = item.nextElementSibling && item.nextElementSibling.classList.contains('re-panel') ? item.nextElementSibling : null;
+    if (panel) panel.classList.remove('open');
+  }
+
+  if (gsapReady) {
+    ScrollTrigger.matchMedia({
+      '(min-width: 861px)': function () {
+        ageHint.textContent = 'Keep scrolling to live each one.';
+        const agePin = document.getElementById('agePin');
+        agePin.classList.add('age-scroll-mode');
+        let activeIdx = -1;
+
+        function activateStage(idx) {
+          if (idx === activeIdx) return;
+          activeIdx = idx;
+          reItems.forEach((item, i) => (i === idx ? openStage(item) : closeStage(item)));
+          agePin.style.setProperty('--stage-tag', reItems[idx].dataset.tag);
+        }
+
+        const stageCount = reItems.length;
+        const snapStep = 1 / (stageCount - 1);
+
+        const st = ScrollTrigger.create({
+          trigger: '.age',
+          start: 'top top',
+          end: () => '+=' + Math.round(window.innerHeight * stageCount * .8),
+          pin: agePin,
+          scrub: true,
+          // With Lenis driving the scroll, ScrollTrigger's own snap would fight it for
+          // control of the scroll position — so Lenis is instead nudged to the nearest
+          // stage once it settles (below). Only use GSAP's native snap when Lenis isn't active.
+          snap: lenisInstance ? false : { snapTo: snapStep, duration: { min: .15, max: .4 }, ease: 'power1.inOut' },
+          onUpdate: self => activateStage(Math.round(self.progress * (stageCount - 1))),
+        });
+        activateStage(0);
+
+        function stageScrollTarget(i) {
+          return st.start + (i / (stageCount - 1)) * (st.end - st.start);
+        }
+
+        let unbindSnap = null;
+        if (lenisInstance) {
+          let snapTimer = null;
+          unbindSnap = lenisInstance.on('scroll', () => {
+            clearTimeout(snapTimer);
+            snapTimer = setTimeout(() => {
+              if (!st.isActive) return;
+              const idx = Math.min(stageCount - 1, Math.round(st.progress * (stageCount - 1)));
+              const target = stageScrollTarget(idx);
+              if (Math.abs(lenisInstance.scroll - target) > 2) {
+                lenisInstance.scrollTo(target, { duration: .45, easing: t => 1 - Math.pow(1 - t, 3) });
+              }
+            }, 200);
+          });
+        }
+
+        const clickHandlers = reItems.map((item, i) => {
+          const handler = () => {
+            const target = stageScrollTarget(i);
+            if (lenisInstance) lenisInstance.scrollTo(target, { duration: .9 });
+            else window.scrollTo({ top: target, behavior: 'smooth' });
+          };
+          item.addEventListener('click', handler);
+          return handler;
+        });
+
+        return () => {
+          st.kill();
+          if (typeof unbindSnap === 'function') unbindSnap();
+          agePin.classList.remove('age-scroll-mode');
+          reItems.forEach((item, i) => { item.removeEventListener('click', clickHandlers[i]); closeStage(item); });
+        };
+      },
+
+      '(max-width: 860px)': function () {
+        ageHint.textContent = 'Tap one to hear what it stands for.';
+        let openItem = null;
+        const clickHandlers = reItems.map(item => {
+          const handler = () => {
+            const isOpen = item.classList.contains('active');
+            if (openItem && openItem !== item) closeStage(openItem);
+            if (isOpen) { closeStage(item); openItem = null; return; }
+            openStage(item);
+            openItem = item;
+          };
+          item.addEventListener('click', handler);
+          return handler;
+        });
+        return () => reItems.forEach((item, i) => item.removeEventListener('click', clickHandlers[i]));
+      }
+    });
+  } else {
+    let openItem = null;
+    reItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const isOpen = item.classList.contains('active');
+        if (openItem && openItem !== item) closeStage(openItem);
+        if (isOpen) { closeStage(item); openItem = null; return; }
+        openStage(item);
+        openItem = item;
+      });
+    });
+  }
+</script>
+
+</body>
+</html>
