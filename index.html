@@ -26,6 +26,10 @@
     --f-blackcurrant:#7b1fa2;
     --f-blackcurrant-deep:#571373;
     --gold:#c9a227;
+<<<<<<< HEAD
+    --f-lemonade:#f7c600;--f-lemonade-deep:#c79500;
+=======
+>>>>>>> origin/main
 
     --ease:cubic-bezier(.16,.9,.2,1);
     --bounce:cubic-bezier(.34,1.56,.64,1);
@@ -136,7 +140,11 @@
 
   .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;position:relative;z-index:3;}
   .hero-lead{font-size:1.05rem;font-weight:600;opacity:.92;max-width:380px;margin-bottom:6px;}
+<<<<<<< HEAD
+  .hero h2{font-size:clamp(3rem,7.6vw,5.6rem);color:var(--white);text-shadow:0 8px 30px rgba(20,13,2,.35);}
+=======
   .hero h1{font-size:clamp(3rem,7.6vw,5.6rem);color:var(--white);text-shadow:0 8px 30px rgba(20,13,2,.35);}
+>>>>>>> origin/main
   .hero-script{font-size:clamp(1.6rem,3.4vw,2.3rem);color:#ffe9c2;margin:8px 0 18px;}
   .hero-desc{max-width:400px;font-size:1rem;line-height:1.6;opacity:.92;margin-bottom:30px;}
   .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:28px;}
@@ -345,7 +353,11 @@
     .hero{min-height:auto;padding:64px clamp(16px,5vw,28px) 36px;}
     .hero-topbar{margin-bottom:18px;}
     .hero-lead{max-width:100%;font-size:1rem;}
+<<<<<<< HEAD
+    .hero h2{font-size:clamp(2.3rem,9.5vw,3.2rem);}
+=======
     .hero h1{font-size:clamp(2.3rem,9.5vw,3.2rem);}
+>>>>>>> origin/main
     .hero-script{font-size:clamp(1.35rem,5.5vw,1.8rem);margin:6px 0 14px;}
     .hero-desc{max-width:100%;margin-bottom:24px;}
     .hero-ctas{flex-direction:column;gap:12px;width:100%;}
@@ -397,10 +409,176 @@
 
   @media (max-width:420px){
     .wrap{padding:0 16px;}
+<<<<<<< HEAD
+    .hero h2{font-size:clamp(2.1rem,10vw,2.7rem);}
+    .flav-card{min-width:180px;flex:0 0 180px;}
+    .badge{font-size:.78rem;padding:10px 16px;}
+  }
+
+  /* =====================================================
+     UPGRADE LAYER — bolder, Coke-style product feel
+     ===================================================== */
+  nav{position:sticky;top:0;z-index:50;background:rgba(243,235,221,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}
+  .brand-logo{background:var(--ink);border-color:transparent;}
+  .nav-cta{background:var(--f-cola);}
+  .card-section{box-shadow:0 30px 60px -34px rgba(40,20,0,.45);}
+
+  /* hero */
+  .hero-bg-lemon{background:linear-gradient(155deg,#ffd91a 0%,#d9a400 55%,#6b4d00 100%);}
+  .hero{min-height:92vh;}
+  .hero h2{font-size:clamp(3.2rem,8.4vw,6.6rem);}
+  .hero-visual{min-height:540px;}
+  .hero-bottle{height:100%;max-height:560px;filter:drop-shadow(0 50px 45px rgba(0,0,0,.45));}
+  .hero-visual::before{width:92%;background:radial-gradient(circle,rgba(255,255,255,.5) 0%,rgba(255,255,255,0) 66%);}
+  .swoosh{position:absolute;inset:-6% -14% -6% -14%;width:128%;height:112%;z-index:0;pointer-events:none;}
+  .fizz-field{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;}
+  .fizz-field span{position:absolute;bottom:-30px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14);animation:rise linear infinite;}
+  @keyframes rise{0%{transform:translateY(0) translateX(0);opacity:0;}12%{opacity:.9;}100%{transform:translateY(-105vh) translateX(26px);opacity:0;}}
+
+  /* ribbon marquee */
+  .ribbon{background:var(--f-cola);color:#fff;overflow:hidden;transform:rotate(-1.4deg);margin:34px -2vw 10px;padding:18px 0;box-shadow:0 14px 30px -14px rgba(184,35,31,.7);position:relative;z-index:5;}
+  .ribbon-track{display:flex;width:max-content;animation:slide 32s linear infinite;}
+  .ribbon-track>div{display:flex;align-items:center;gap:26px;padding-right:26px;}
+  .ribbon span{font-family:'Comfortaa',sans-serif;font-weight:700;font-size:clamp(1.3rem,3vw,2.2rem);white-space:nowrap;}
+  .ribbon i{width:14px;height:14px;border-radius:50%;background:#fff;flex:none;opacity:.9;}
+  @keyframes slide{to{transform:translateX(-50%);}}
+
+  /* pillars 6-up */
+  @media (min-width:961px){.pillar-grid{grid-template-columns:repeat(6,1fr);gap:14px;}.pillar-card{padding:24px 16px;}}
+  .pillar-card{box-shadow:0 22px 34px -22px rgba(0,0,0,.5);}
+  .p-lemon{background:linear-gradient(160deg,var(--f-lemonade),var(--f-lemonade-deep));color:#2a1f00;}
+  .p-lemon p{color:#2a1f00;}
+  .b6{background:var(--f-lemonade);color:#2a1f00;bottom:38%;right:30%;animation-delay:1s;}
+
+  /* flavour cards: saturated colour, bigger bottles */
+  .flav-row{padding:44px 2vw 34px;gap:22px;}
+  .flav-card{min-width:260px;flex-basis:260px;background:linear-gradient(165deg,var(--tint) 0%,var(--deep,var(--tint)) 100%);padding:26px 20px 26px;box-shadow:0 26px 40px -24px var(--deep,#000);}
+  .flav-card::before{background:#fff;opacity:.38;top:6%;width:170px;height:170px;}
+  .flav-card img{width:150px;margin:-52px auto 14px;filter:drop-shadow(0 22px 20px rgba(0,0,0,.4));}
+  .flav-word,.flav-desc{color:#fff;}
+  .flav-word{font-size:1.6rem;}
+  .flav-desc{opacity:.9;min-height:3.2em;}
+  .flav-pill{background:#fff;color:var(--deep,#000);}
+  .flav-card.lem .flav-word,.flav-card.lem .flav-desc{color:#2a1f00;}
+  .flav-card.lem .flav-pill{color:#2a1f00;}
+  .new-tag{position:absolute;top:14px;right:14px;z-index:3;background:var(--f-cola);color:#fff;font-weight:800;font-size:.68rem;letter-spacing:.08em;padding:6px 12px;border-radius:100px;transform:rotate(6deg);box-shadow:0 4px 0 var(--f-cola-deep);}
+  .new-tag.static{position:static;display:inline-block;margin-bottom:14px;}
+
+  /* lemonade launch */
+  .lemon-drop{background:linear-gradient(135deg,#ffe14d 0%,var(--f-lemonade) 55%,#e0a800 100%);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,5vw,70px);align-items:center;padding:clamp(28px,5vw,60px);color:#2a1f00;}
+  .lemon-photo img{width:100%;max-width:420px;margin:0 auto;border-radius:30px;transform:rotate(-3deg);box-shadow:0 34px 50px -26px rgba(90,60,0,.7);border:6px solid #fff;}
+  .lemon-copy h2{font-size:clamp(2.2rem,5.4vw,4.2rem);}
+  .lemon-copy p{margin:18px 0 26px;max-width:420px;line-height:1.65;}
+
+  /* crew */
+  .crew{background:#1f1a16;color:#fff;padding:clamp(40px,7vw,84px) clamp(18px,4vw,56px);}
+  .crew-head{text-align:center;margin-bottom:clamp(28px,5vw,54px);}
+  .crew-head h2{font-size:clamp(2.4rem,6vw,4.6rem);}
+  .crew-head .script{font-size:clamp(1.5rem,3vw,2.2rem);color:var(--gold);margin-top:8px;}
+  .crew-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
+  .crew-card{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:2/3.1;background:var(--cd);transition:transform .35s var(--bounce);}
+  .crew-card:hover{transform:translateY(-10px) rotate(-.6deg);}
+  .crew-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s var(--ease);}
+  .crew-card:hover .crew-photo{transform:scale(1.05);}
+  .crew-card::before{content:'';position:absolute;inset:0;z-index:1;background:var(--c);mix-blend-mode:multiply;opacity:.62;}
+  .crew-card::after{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,transparent 45%,var(--cd) 100%);}
+  .crew-bottle{position:absolute;z-index:3;right:6px;bottom:64px;width:34%;filter:drop-shadow(0 14px 14px rgba(0,0,0,.5));transition:transform .4s var(--bounce);}
+  .crew-card:hover .crew-bottle{transform:translateY(-12px) rotate(8deg) scale(1.08);}
+  .crew-info{position:absolute;z-index:4;left:16px;right:16px;bottom:16px;display:flex;flex-direction:column;gap:2px;}
+  .crew-info h3{font-size:1.7rem;}
+  .crew-re{font-family:'Caveat',cursive;font-weight:700;font-size:1.3rem;color:#fff;opacity:.95;}
+  .crew-fl{font-size:.74rem;font-weight:700;opacity:.85;}
+  .gsap-ready .crew-card{opacity:0;transform:translateY(18px);}
+
+  /* campaign reel */
+  .reel{padding:clamp(40px,7vw,80px) 0 clamp(28px,4vw,48px);overflow:hidden;}
+  .reel-head{text-align:center;padding:0 20px;margin-bottom:clamp(24px,4vw,44px);}
+  .reel-head h2{font-size:clamp(1.8rem,4.6vw,3.4rem);max-width:760px;margin:0 auto;}
+  .reel-head .script{color:var(--f-cola);font-size:1.15em;}
+  .reel-track{display:flex;width:max-content;animation:slide 60s linear infinite;}
+  .reel-track:hover{animation-play-state:paused;}
+  .reel-track>div{display:flex;gap:18px;padding-right:18px;}
+  .reel-track img{width:clamp(210px,24vw,300px);aspect-ratio:4/5;object-fit:cover;border-radius:26px;box-shadow:0 24px 36px -22px rgba(0,0,0,.55);}
+  .reel-track img:nth-child(odd){transform:rotate(-1.6deg);}
+  .reel-track img:nth-child(even){transform:rotate(1.6deg) translateY(10px);}
+
+  .age-scroll-mode .re-item{padding:9px 6px;}
+  .age-scroll-mode .re-panel{max-height:0;}
+  .age-scroll-mode .re-panel.open{max-height:130px;}
+
+  @media (max-width:960px){
+    .crew-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;gap:14px;}
+    .crew-card{flex:0 0 72%;scroll-snap-align:center;}
+    .lemon-drop{grid-template-columns:1fr;text-align:center;}
+    .lemon-copy p{margin-left:auto;margin-right:auto;}
+    .lemon-copy .find-ctas{justify-content:center;}
+    .hero-visual{min-height:340px;}.hero-bottle{max-height:330px;}
+  }
+  @media (max-width:680px){ .flav-card{min-width:220px;flex-basis:220px;} .flav-card img{width:120px;} .ribbon{margin:22px -4vw 6px;padding:12px 0;} }
+  @media (prefers-reduced-motion:reduce){ .ribbon-track,.reel-track,.fizz-field span{animation:none;} }
+
+  /* flavour spotlights: every flavour gets the same full-width feature */
+  .spot{background:linear-gradient(135deg,var(--c),var(--cd));color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,70px);align-items:center;padding:clamp(28px,5vw,64px);}
+  .spot.dark{color:#2a1f00;}
+  .spot.flip .spot-photo{order:2;}
+  .spot-photo{position:relative;max-width:440px;width:100%;margin:0 auto;}
+  .spot-photo>img:first-child{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:30px;border:6px solid #fff;transform:rotate(-2.5deg);box-shadow:0 34px 50px -26px rgba(0,0,0,.6);}
+  .spot.flip .spot-photo>img:first-child{transform:rotate(2.5deg);}
+  .spot-bottle{position:absolute;right:-9%;bottom:-6%;width:34%;filter:drop-shadow(0 24px 22px rgba(0,0,0,.45));}
+  .spot-fl{display:inline-block;background:rgba(255,255,255,.2);padding:7px 16px;border-radius:100px;font-weight:700;font-size:.76rem;margin-bottom:14px;}
+  .spot h2{font-size:clamp(2.8rem,7.4vw,6rem);}
+  .spot p{margin:16px 0 28px;max-width:400px;line-height:1.65;font-size:1.05rem;}
+  @media (max-width:860px){.spot{grid-template-columns:1fr;text-align:center;}.spot.flip .spot-photo{order:0;}.spot p{margin-left:auto;margin-right:auto;}.spot-photo{max-width:320px;}.spot .btn-pill{width:100%;justify-content:center;}}
+
+  /* ===== NEW HERO: vibrant, welcoming, story first ===== */
+  .hero2{position:relative;overflow:hidden;color:#fff;background:radial-gradient(circle at 80% 20%,#ff5a4f 0%,rgba(255,90,79,0) 45%),linear-gradient(150deg,#e53935 0%,#b8231f 55%,#86100d 100%);padding:clamp(34px,5vw,72px) clamp(18px,4vw,56px) clamp(26px,4vw,48px);}
+  .hero2::before{content:'';position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.14) 2px,transparent 2.5px) 0 0/34px 34px;opacity:.55;pointer-events:none;}
+  .h2-grid{position:relative;z-index:3;display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(24px,4vw,60px);align-items:center;}
+  .h2-tag{display:inline-block;background:#fff;color:var(--f-cola-deep);font-family:'Comfortaa',sans-serif;font-weight:700;padding:8px 18px;border-radius:100px;font-size:.85rem;box-shadow:0 5px 0 rgba(0,0,0,.25);animation:wob 3.6s ease-in-out infinite;}
+  @keyframes wob{50%{transform:rotate(-2deg) translateY(-3px);}}
+  .hero2 h1{font-size:clamp(2.6rem,6.2vw,5rem);margin:20px 0 6px;text-shadow:0 8px 24px rgba(60,0,0,.35);}
+  .hero2 h1 .pop{color:#ffd91a;display:inline-block;transform:rotate(-3deg);}
+  .h2-script{font-size:clamp(2.4rem,5.4vw,4rem);color:#ffe27a;line-height:1;margin-bottom:14px;}
+  .h2-p{max-width:470px;line-height:1.7;font-size:1.05rem;margin-bottom:26px;opacity:.95;}
+  .h2-call{display:flex;flex-direction:column;gap:2px;margin-top:26px;font-size:clamp(1.3rem,2.4vw,1.75rem);}
+  .h2-call span{opacity:0;transform:translateX(-14px);animation:callin .7s var(--ease) forwards;}
+  .h2-call span:nth-child(1){animation-delay:.9s}.h2-call span:nth-child(2){animation-delay:1.9s}.h2-call span:nth-child(3){animation-delay:2.9s}
+  .h2-call em{font-style:normal;color:#ffd91a;}
+  @keyframes callin{to{opacity:1;transform:none;}}
+  .h2-visual{position:relative;padding:4% 4% 8% 2%;animation:stagein 1s var(--bounce) both;}
+  @keyframes stagein{from{opacity:0;transform:scale(.88) rotate(2deg);}}
+  .h2-stage{position:relative;z-index:2;background:#fff;border-radius:34px;padding:2% 1%;transform:rotate(-1.6deg);box-shadow:0 44px 70px -30px rgba(40,0,0,.7);}
+  .h2-stage img{width:100%;display:block;border-radius:26px;}
+  .h2-card{position:absolute;inset:6% 2% 10% 4%;border-radius:36px;z-index:1;}
+  .h2-card.c1{background:var(--f-blackcurrant);transform:rotate(5deg) translate(4%,-3%);}
+  .h2-card.c2{background:var(--f-orange);transform:rotate(-5deg) translate(-3%,3%);}
+  .h2-card.c3{background:#ffd91a;transform:rotate(1.5deg) translate(6%,5%);}
+  .h2-pride{position:absolute;z-index:4;top:-3%;left:-2%;width:clamp(70px,11vw,120px);animation:spin 26s linear infinite;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35));}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .h2-new{position:absolute;z-index:4;right:-1%;bottom:0;width:clamp(70px,13vw,150px);transform:rotate(7deg);text-align:center;}
+  .h2-new img{width:100%;filter:drop-shadow(0 22px 18px rgba(0,0,0,.45));}
+  .h2-new .new-tag{position:absolute;top:0;left:-18%;}
+  .h2-chips{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:clamp(22px,3vw,40px);}
+  .h2-chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.96);color:#1a1a1a;padding:9px 16px;border-radius:100px;font-size:.78rem;box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .25s var(--bounce);}
+  .h2-chip:hover{transform:translateY(-4px) rotate(-1.5deg);}
+  .h2-chip i{width:12px;height:12px;border-radius:50%;flex:none;}
+  .h2-chip b{font-family:'Caveat',cursive;font-size:1.35rem;line-height:1;}
+  .h2-chip span{opacity:.65;}
+  @media (max-width:900px){.h2-grid{grid-template-columns:1fr;text-align:center}.h2-p{margin-left:auto;margin-right:auto}.h2-call{align-items:center}.hero2 .hero-ctas{justify-content:center}.hero2 .hero-ctas .btn-pill{width:100%;justify-content:center}.h2-visual{max-width:560px;margin:0 auto;width:100%}}
+  @media (prefers-reduced-motion:reduce){.h2-call span{opacity:1;transform:none;animation:none}.h2-pride,.h2-tag,.h2-visual{animation:none}}
+
+  /* Caveat Bold for slogans & key messages (per brand typography guide) */
+  .ribbon span{font-family:'Caveat',cursive;font-weight:700;font-size:clamp(1.9rem,4vw,3rem);}
+  .spot h2{font-family:'Caveat',cursive;font-weight:700;font-size:clamp(4.2rem,12vw,8.4rem);line-height:.88;letter-spacing:0;}
+  .pillar-card h3{font-family:'Caveat',cursive;font-weight:700;font-size:2.1rem;line-height:1;}
+  .flav-word{font-family:'Caveat',cursive;font-size:2rem;line-height:1;}
+  .re-item .word{font-family:'Caveat',cursive;font-size:clamp(1.9rem,3.8vw,2.9rem);line-height:1;}
+=======
     .hero h1{font-size:clamp(2.1rem,10vw,2.7rem);}
     .flav-card{min-width:180px;flex:0 0 180px;}
     .badge{font-size:.78rem;padding:10px 16px;}
   }
+>>>>>>> origin/main
 </style>
 </head>
 <body>
@@ -413,13 +591,51 @@
     <a href="#flavours">Products</a>
     <a href="#about">The Movement</a>
     <a href="#age">The Age of RE</a>
+<<<<<<< HEAD
+    <a href="#crew">The Crew</a>
+=======
+>>>>>>> origin/main
     <a href="#find">Community</a>
   </div>
   <a href="#find" class="nav-cta">Find AfriPOP</a>
 </nav>
 
 <!-- HERO -->
+<<<<<<< HEAD
+<header class="card-section hero2" id="top">
+  <div class="fizz-field" id="fizz2" aria-hidden="true"></div>
+  <div class="wrap h2-grid">
+    <div class="h2-copy">
+      <span class="h2-tag">#RefreshOurPride</span>
+      <h1>Proudly African.<br>Made to <span class="pop">POP.</span></h1>
+      <div class="script h2-script">Refresh Our Pride!</div>
+      <p class="h2-p">AfriPOP is more than a drink. It’s a celebration of who we are and where we’re going — six flavours, one proudly Kenyan-owned soul.</p>
+      <div class="hero-ctas">
+        <a href="#find" class="btn-pill btn-solid-dark">Find AfriPOP near you →</a>
+        <a href="#showcase" class="btn-pill btn-outline-white">Meet the flavours</a>
+      </div>
+      <div class="h2-call script" aria-label="Who are we? African. What does it mean? I can. What will we do? I will.">
+        <span>Who are we? <em>AFRICAN.</em></span><span>What does it mean? <em>I CAN.</em></span><span>What will we do? <em>I WILL.</em></span>
+      </div>
+    </div>
+    <div class="h2-visual">
+      <div class="h2-card c1"></div><div class="h2-card c2"></div><div class="h2-card c3"></div>
+      <div class="h2-stage"><img src="assets/pacshot-hero.jpg" alt="The AfriPOP range: Cola, Orange, Lemon Lime, Ginger and Blackcurrant"></div>
+      <img class="h2-pride" src="assets/Pride africa.png" alt="" aria-hidden="true">
+      <div class="h2-new"><img src="assets/Lemonade.png" alt="AfriPOP Lemonade"><span class="new-tag static">New</span></div>
+    </div>
+  </div>
+  <div class="wrap h2-chips"><a href="#spotlights" class="h2-chip"><i style="background:#e53935"></i><b>Rebuild</b><span>Cola</span></a><a href="#spotlights" class="h2-chip"><i style="background:#ff8a00"></i><b>Rejoice</b><span>Orange</span></a><a href="#spotlights" class="h2-chip"><i style="background:#6d4c41"></i><b>Reignite</b><span>Ginger</span></a><a href="#spotlights" class="h2-chip"><i style="background:#21b14b"></i><b>Refresh</b><span>Lemon Lime</span></a><a href="#spotlights" class="h2-chip"><i style="background:#7b1fa2"></i><b>Reimagine</b><span>Blackcurrant</span></a><a href="#spotlights" class="h2-chip"><i style="background:#f7c600"></i><b>Recharge</b><span>Lemonade</span></a></div>
+</header>
+
+<!-- RIBBON -->
+<div class="ribbon" aria-hidden="true"><div class="ribbon-track"><div><span>Refresh Our Pride</span><i></i><span>Rebuild</span><i></i><span>Rejoice</span><i></i><span>Reignite</span><i></i><span>Refresh</span><i></i><span>Reimagine</span><i></i><span>Recharge</span><i></i></div><div><span>Refresh Our Pride</span><i></i><span>Rebuild</span><i></i><span>Rejoice</span><i></i><span>Reignite</span><i></i><span>Refresh</span><i></i><span>Reimagine</span><i></i><span>Recharge</span><i></i></div></div></div>
+
+<!-- FLAVOUR SHOWCASE (former hero) -->
+<section class="card-section hero" id="showcase">
+=======
 <section class="card-section hero">
+>>>>>>> origin/main
   <div class="hero-bg-layer hero-bg-gold active" data-flavor="gold"></div>
   <div class="hero-bg-layer hero-bg-cola" data-flavor="Cola"></div>
   <div class="hero-bg-layer hero-bg-orange" data-flavor="Orange"></div>
@@ -431,6 +647,10 @@
   <div class="hero-glow glow-ginger"></div>
   <div class="hero-glow glow-lime"></div>
   <div class="hero-glow glow-currant"></div>
+<<<<<<< HEAD
+  <div class="fizz-field" id="fizz" aria-hidden="true"></div>
+=======
+>>>>>>> origin/main
   <div class="wrap" style="position:relative;z-index:3;">
     <div class="hero-topbar">
       <div class="hero-dots" id="heroDots"></div>
@@ -440,15 +660,25 @@
       <div class="hero-copy">
         <div class="hero-flavor-tag"><span class="dot" id="heroTagDot"></span><span id="heroTagText">Cola</span></div>
         <div class="hero-lead">Every generation has that one thing that defines it.</div>
+<<<<<<< HEAD
+        <h2>Our moment<br>begins with RE.</h2>
+        <div class="hero-script script">Refresh Our Pride.</div>
+        <p class="hero-desc">Six flavours. Six stories. One drink. AfriPOP is proudly Kenyan owned — welcome to the Age of RE.</p>
+=======
         <h1>Our moment<br>begins with RE.</h1>
         <div class="hero-script script">Refresh Our Pride.</div>
         <p class="hero-desc">Five flavours. Five stories. One drink. AfriPOP is proudly Kenyan owned — welcome to the Age of RE.</p>
+>>>>>>> origin/main
         <div class="hero-ctas">
           <a href="#age" class="btn-pill btn-outline-white">Enter the Age of RE</a>
           <a href="#flavours" class="btn-pill btn-solid-dark">Explore AfriPOP →</a>
         </div>
       </div>
       <div class="hero-visual">
+<<<<<<< HEAD
+        <svg class="swoosh" viewBox="0 0 600 500" aria-hidden="true"><path d="M-20 380 C 120 470, 300 460, 420 330 S 600 120, 640 60" fill="none" stroke="rgba(255,255,255,.34)" stroke-width="46" stroke-linecap="round"/><path d="M-20 430 C 140 520, 330 500, 450 380 S 610 190, 650 140" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="22" stroke-linecap="round"/></svg>
+=======
+>>>>>>> origin/main
         <img class="hero-bottle active" data-flavor="Cola" src="assets/cola.png" alt="AfriPOP Cola bottle">
         <img class="hero-bottle" data-flavor="Orange" src="assets/Orange.png" alt="AfriPOP Orange bottle">
         <img class="hero-bottle" data-flavor="Ginger" src="assets/Ginger.png" alt="AfriPOP Ginger bottle">
@@ -482,6 +712,10 @@
         <div class="badge b3">Reignite</div>
         <div class="badge b4">Refresh</div>
         <div class="badge b5">Reimagine</div>
+<<<<<<< HEAD
+        <div class="badge b6">Recharge</div>
+=======
+>>>>>>> origin/main
       </div>
     </div>
 
@@ -491,6 +725,10 @@
       <div class="pillar-card p-ginger"><div class="pnum">03 · GINGER</div><h3>Reignite</h3><p>Rooted in heritage. The fire inside of us.</p></div>
       <div class="pillar-card p-lime"><div class="pnum">04 · LEMON LIME</div><h3>Refresh</h3><p>So cool. So fresh. So bright.</p></div>
       <div class="pillar-card p-currant"><div class="pnum">05 · BLACKCURRANT</div><h3>Reimagine</h3><p>Creative. Bold. Unexpected. Feel the hype.</p></div>
+<<<<<<< HEAD
+      <div class="pillar-card p-lemon"><div class="pnum">06 · LEMONADE</div><h3>Recharge</h3><p>The category disruptor. Social, uplifting and premium — enjoy it on its own or as the mixer that lifts the whole round.</p></div>
+=======
+>>>>>>> origin/main
     </div>
   </div>
 </section>
@@ -499,56 +737,124 @@
 <section class="flavours" id="flavours">
   <div class="wrap">
     <div class="flavours-head">
+<<<<<<< HEAD
+      <div class="eyebrow" style="color:var(--f-cola);">Six Flavours. Six Personalities.</div>
+=======
       <div class="eyebrow" style="color:var(--f-cola);">Five Flavours. Five Personalities.</div>
+>>>>>>> origin/main
       <h2>Pick your Flavour.</h2>
     </div>
     <div class="flav-row">
 
+<<<<<<< HEAD
+      <div class="flav-card" style="--tint:var(--f-cola);--deep:var(--f-cola-deep)">
+=======
       <div class="flav-card" style="--tint:var(--f-cola);--glowbg:#fdf1ee">
+>>>>>>> origin/main
         <img src="assets/cola.png" alt="AfriPOP Cola">
         <div class="flav-word">Rebuild</div>
         <div class="flav-desc">Feel alive with our bold, classic, unapologetically African flavour.</div>
         <div class="flav-pill">Cola →</div>
       </div>
 
+<<<<<<< HEAD
+      <div class="flav-card" style="--tint:var(--f-orange);--deep:var(--f-orange-deep)">
+=======
       <div class="flav-card" style="--tint:var(--f-orange);--glowbg:#fff3e6">
+>>>>>>> origin/main
         <img src="assets/Orange.png" alt="AfriPOP Orange">
         <div class="flav-word">Rejoice</div>
         <div class="flav-desc">Bring the light — taste the warmth of African sunshine.</div>
         <div class="flav-pill">Orange →</div>
       </div>
 
+<<<<<<< HEAD
+      <div class="flav-card" style="--tint:var(--f-ginger);--deep:var(--f-ginger-deep)">
+=======
       <div class="flav-card" style="--tint:var(--f-ginger);--glowbg:#f5efec">
+>>>>>>> origin/main
         <img src="assets/Ginger.png" alt="AfriPOP Ginger">
         <div class="flav-word">Reignite</div>
         <div class="flav-desc">Rooted in heritage. The fire inside of us.</div>
         <div class="flav-pill">Ginger →</div>
       </div>
 
+<<<<<<< HEAD
+      <div class="flav-card" style="--tint:var(--f-limelime);--deep:var(--f-limelime-deep)">
+=======
       <div class="flav-card" style="--tint:var(--f-limelime);--glowbg:#edf8f0">
+>>>>>>> origin/main
         <img src="assets/Lemonlime.png" alt="AfriPOP Lemon Lime">
         <div class="flav-word">Refresh</div>
         <div class="flav-desc">So cool. So fresh. So bright.</div>
         <div class="flav-pill">Lemon Lime →</div>
       </div>
 
+<<<<<<< HEAD
+      <div class="flav-card" style="--tint:var(--f-blackcurrant);--deep:var(--f-blackcurrant-deep)">
+=======
       <div class="flav-card" style="--tint:var(--f-blackcurrant);--glowbg:#f6eefa">
+>>>>>>> origin/main
         <img src="assets/Blackcurrant.png" alt="AfriPOP Blackcurrant">
         <div class="flav-word">Reimagine</div>
         <div class="flav-desc">Creative. Bold. Unexpected. Feel the hype.</div>
         <div class="flav-pill">Blackcurrant →</div>
       </div>
 
+<<<<<<< HEAD
+      <div class="flav-card lem" style="--tint:var(--f-lemonade);--deep:var(--f-lemonade-deep)">
+        <span class="new-tag">New</span>
+        <img src="assets/Lemonade.png" alt="AfriPOP Lemonade">
+        <div class="flav-word">Recharge</div>
+        <div class="flav-desc">The category disruptor. Social, uplifting and premium — enjoy it on its own or as the mixer that lifts the whole round.</div>
+        <div class="flav-pill">Lemonade →</div>
+      </div>
+
+=======
+>>>>>>> origin/main
     </div>
   </div>
 </section>
 
+<<<<<<< HEAD
+<!-- FLAVOUR SPOTLIGHTS -->
+<section class="card-section spot" style="--c:var(--f-cola);--cd:var(--f-cola-deep)">
+  <div class="spot-photo"><img src="assets/ad-cola.jpg" alt="AfriPOP Cola" loading="lazy"><img class="spot-bottle" src="assets/cola.png" alt="AfriPOP Cola bottle" loading="lazy"></div>
+  <div class="spot-copy"><span class="spot-fl">Cola</span><h2>Rebuild.</h2><p>Feel alive with our bold, classic, unapologetically African flavour.</p><a href="#find" class="btn-pill btn-solid-dark">Find Cola cold →</a></div>
+</section>
+<section class="card-section spot flip" style="--c:var(--f-orange);--cd:var(--f-orange-deep)">
+  <div class="spot-photo"><img src="assets/ad-orange.jpg" alt="AfriPOP Orange" loading="lazy"><img class="spot-bottle" src="assets/Orange.png" alt="AfriPOP Orange bottle" loading="lazy"></div>
+  <div class="spot-copy"><span class="spot-fl">Orange</span><h2>Rejoice.</h2><p>Bring the light — taste the warmth of African sunshine.</p><a href="#find" class="btn-pill btn-solid-dark">Find Orange cold →</a></div>
+</section>
+<section class="card-section spot" style="--c:var(--f-ginger);--cd:var(--f-ginger-deep)">
+  <div class="spot-photo"><img src="assets/ad-ginger.jpg" alt="AfriPOP Ginger" loading="lazy"><img class="spot-bottle" src="assets/Ginger.png" alt="AfriPOP Ginger bottle" loading="lazy"></div>
+  <div class="spot-copy"><span class="spot-fl">Ginger</span><h2>Reignite.</h2><p>Rooted in heritage. The fire inside of us.</p><a href="#find" class="btn-pill btn-solid-dark">Find Ginger cold →</a></div>
+</section>
+<section class="card-section spot flip" style="--c:var(--f-limelime);--cd:var(--f-limelime-deep)">
+  <div class="spot-photo"><img src="assets/ad-lime.jpg" alt="AfriPOP Lemon Lime" loading="lazy"><img class="spot-bottle" src="assets/Lemonlime.png" alt="AfriPOP Lemon Lime bottle" loading="lazy"></div>
+  <div class="spot-copy"><span class="spot-fl">Lemon Lime</span><h2>Refresh.</h2><p>So cool. So fresh. So bright.</p><a href="#find" class="btn-pill btn-solid-dark">Find Lemon Lime cold →</a></div>
+</section>
+<section class="card-section spot" style="--c:var(--f-blackcurrant);--cd:var(--f-blackcurrant-deep)">
+  <div class="spot-photo"><img src="assets/ad-currant.jpg" alt="AfriPOP Blackcurrant" loading="lazy"><img class="spot-bottle" src="assets/Blackcurrant.png" alt="AfriPOP Blackcurrant bottle" loading="lazy"></div>
+  <div class="spot-copy"><span class="spot-fl">Blackcurrant</span><h2>Reimagine.</h2><p>Creative. Bold. Unexpected. Feel the hype.</p><a href="#find" class="btn-pill btn-solid-dark">Find Blackcurrant cold →</a></div>
+</section>
+<section class="card-section spot dark flip" style="--c:var(--f-lemonade);--cd:var(--f-lemonade-deep)">
+  <div class="spot-photo"><img src="assets/lemonade-studio.jpg" alt="AfriPOP Lemonade" loading="lazy"><img class="spot-bottle" src="assets/Lemonade.png" alt="AfriPOP Lemonade bottle" loading="lazy"></div>
+  <div class="spot-copy"><span class="spot-fl">Lemonade · New</span><h2>Recharge.</h2><p>The category disruptor. Social, uplifting and premium — enjoy it on its own or as the mixer that lifts the whole round.</p><a href="#find" class="btn-pill btn-solid-dark">Find Lemonade cold →</a></div>
+</section>
+
+=======
+>>>>>>> origin/main
 <!-- AGE OF RE -->
 <section class="age" id="age">
   <div class="age-pin" id="agePin">
     <div class="age-head">
       <div class="eyebrow">The Age of RE</div>
+<<<<<<< HEAD
+      <h2>Six stories.<br>One drink.</h2>
+=======
       <h2>Five stories.<br>One drink.</h2>
+>>>>>>> origin/main
       <p>Every AfriPOP flavour carries its own RE. <span id="ageHint">Tap one to hear what it stands for.</span></p>
     </div>
     <div class="re-list" id="reList">
@@ -567,10 +873,60 @@
       <div class="re-item" data-flavor="Blackcurrant" data-tag="#7b1fa2" data-img="assets/Blackcurrant.png" data-desc="Creative. Bold. Unexpected. Feel the hype.">
         <span class="word">Reimagine</span><span class="flavor-tag">Blackcurrant</span>
       </div>
+<<<<<<< HEAD
+      <div class="re-item" data-flavor="Lemonade" data-tag="#f7c600" data-img="assets/Lemonade.png" data-desc="The category disruptor. Social, uplifting and premium — enjoy it on its own or as the mixer that lifts the whole round.">
+        <span class="word">Recharge</span><span class="flavor-tag">Lemonade</span>
+      </div>
+=======
+>>>>>>> origin/main
     </div>
   </div>
 </section>
 
+<<<<<<< HEAD
+<!-- CREW -->
+<section class="card-section crew" id="crew">
+  <div class="crew-head">
+    <h2>Meet the crew.</h2>
+    <p class="script">The faces of the Age of RE.</p>
+  </div>
+  <div class="crew-grid">
+    <article class="crew-card" style="--c:var(--f-ginger);--cd:var(--f-ginger-deep)">
+      <img class="crew-photo" src="assets/crew-deroh.jpg" alt="Deroh, the face of AfriPOP Ginger" loading="lazy">
+      <img class="crew-bottle" src="assets/Ginger.png" alt="" loading="lazy">
+      <div class="crew-info"><span class="crew-re">Reignite</span><h3>Deroh</h3><span class="crew-fl">Ginger</span></div>
+    </article>
+    <article class="crew-card" style="--c:var(--f-cola);--cd:var(--f-cola-deep)">
+      <img class="crew-photo" src="assets/crew-brayo.jpg" alt="Brayo, the face of AfriPOP Cola" loading="lazy">
+      <img class="crew-bottle" src="assets/cola.png" alt="" loading="lazy">
+      <div class="crew-info"><span class="crew-re">Rebuild</span><h3>Brayo</h3><span class="crew-fl">Cola</span></div>
+    </article>
+    <article class="crew-card" style="--c:var(--f-blackcurrant);--cd:var(--f-blackcurrant-deep)">
+      <img class="crew-photo" src="assets/crew-zia.jpg" alt="Zia, the face of AfriPOP Blackcurrant" loading="lazy">
+      <img class="crew-bottle" src="assets/Blackcurrant.png" alt="" loading="lazy">
+      <div class="crew-info"><span class="crew-re">Reimagine</span><h3>Zia</h3><span class="crew-fl">Blackcurrant</span></div>
+    </article>
+    <article class="crew-card" style="--c:var(--f-limelime);--cd:var(--f-limelime-deep)">
+      <img class="crew-photo" src="assets/crew-shaz.jpg" alt="Shaz, the face of AfriPOP Lemon Lime" loading="lazy">
+      <img class="crew-bottle" src="assets/Lemonlime.png" alt="" loading="lazy">
+      <div class="crew-info"><span class="crew-re">Refresh</span><h3>Shaz</h3><span class="crew-fl">Lemon Lime</span></div>
+    </article>
+    <article class="crew-card" style="--c:var(--f-orange);--cd:var(--f-orange-deep)">
+      <img class="crew-photo" src="assets/crew-tee.jpg" alt="Tee, the face of AfriPOP Orange" loading="lazy">
+      <img class="crew-bottle" src="assets/Orange.png" alt="" loading="lazy">
+      <div class="crew-info"><span class="crew-re">Rejoice</span><h3>Tee</h3><span class="crew-fl">Orange</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- CAMPAIGN REEL -->
+<section class="reel" aria-label="AfriPOP campaign">
+  <div class="reel-head"><h2>Where are you getting your <span class="script">AfriPOP</span> from?</h2></div>
+  <div class="reel-track"><div><img src="assets/ad-cola.jpg" alt="AfriPOP campaign: Where are you getting your AfriPOP from?" loading="lazy"><img src="assets/ad-orange.jpg" alt="AfriPOP campaign: Where are you getting your AfriPOP from?" loading="lazy"><img src="assets/ad-ginger.jpg" alt="AfriPOP campaign: Where are you getting your AfriPOP from?" loading="lazy"><img src="assets/ad-lime.jpg" alt="AfriPOP campaign: Where are you getting your AfriPOP from?" loading="lazy"><img src="assets/ad-currant.jpg" alt="AfriPOP campaign: Where are you getting your AfriPOP from?" loading="lazy"><img src="assets/lemonade-studio.jpg" alt="AfriPOP Lemonade" loading="lazy"></div><div aria-hidden="true"><img src="assets/ad-cola.jpg" alt="AfriPOP campaign: Where are you getting your AfriPOP from?" loading="lazy"><img src="assets/ad-orange.jpg" alt="AfriPOP campaign: Where are you getting your AfriPOP from?" loading="lazy"><img src="assets/ad-ginger.jpg" alt="AfriPOP campaign: Where are you getting your AfriPOP from?" loading="lazy"><img src="assets/ad-lime.jpg" alt="AfriPOP campaign: Where are you getting your AfriPOP from?" loading="lazy"><img src="assets/ad-currant.jpg" alt="AfriPOP campaign: Where are you getting your AfriPOP from?" loading="lazy"><img src="assets/lemonade-studio.jpg" alt="AfriPOP Lemonade" loading="lazy"></div></div>
+</section>
+
+=======
+>>>>>>> origin/main
 <!-- FIND AFRIPOP -->
 <section class="card-section find" id="find">
   <div class="find-copy">
@@ -591,8 +947,13 @@
 
 <!-- FINAL STATEMENT -->
 <section class="final" id="finalStatement">
+<<<<<<< HEAD
+  <div class="line">Six flavours.</div>
+  <div class="line">Six stories.</div>
+=======
   <div class="line">Five flavours.</div>
   <div class="line">Five stories.</div>
+>>>>>>> origin/main
   <div class="line">One drink.</div>
   <div class="line">AfriPOP.</div>
   <div class="line">Proudly Kenyan owned.</div>
@@ -611,6 +972,10 @@
         <a href="#flavours">Products</a>
         <a href="#about">The Movement</a>
         <a href="#age">The Age of RE</a>
+<<<<<<< HEAD
+        <a href="#crew">The Crew</a>
+=======
+>>>>>>> origin/main
         <a href="#find">Find AfriPOP</a>
       </div>
       <div class="foot-social">
@@ -684,6 +1049,20 @@
   updateHero();
   restartHeroTimer();
 
+<<<<<<< HEAD
+  // fizz bubbles rising behind the bottle
+  ['fizz','fizz2'].forEach(function(id){
+    const f=document.getElementById(id);
+    if(!f||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for(let i=0;i<22;i++){
+      const s=document.createElement('span'), z=6+Math.random()*16;
+      s.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${6+Math.random()*7}s;animation-delay:${-Math.random()*12}s`;
+      f.appendChild(s);
+    }
+  });
+
+=======
+>>>>>>> origin/main
   const gsapReady = !!(window.gsap && window.ScrollTrigger);
   if (gsapReady) {
     gsap.registerPlugin(ScrollTrigger);
@@ -727,7 +1106,11 @@
 
   if (gsapReady) {
     // Grouped, staggered card reveals
+<<<<<<< HEAD
+    ['.pillar-card', '.flav-card', '.crew-card'].forEach(sel => {
+=======
     ['.pillar-card', '.flav-card'].forEach(sel => {
+>>>>>>> origin/main
       ScrollTrigger.batch(sel, {
         start: 'top 88%',
         onEnter: batch => withHeldTransition(batch, restore => {
